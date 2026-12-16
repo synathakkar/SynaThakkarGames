@@ -8,11 +8,11 @@
     if (/\/character-maker$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Make a Little You — Character Maker</title>
+  <title>Make a little character of yourself</title>
   <meta name="claude:search" content="A hand-drawn doodle character maker. Pick a head, ears, eyes, nose, mouth, hair, shirt, face extras, hat, item and background scene, recolour each part from swatches, hit Random for surprises, then save the portrait as a profile picture. Thick black ink lines, flat pastel and bold colours on cream paper, like an avatar or dress-up creator.">
   <meta name="description" content="Build your own little doodle character, then save it as a profile picture.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Make a Little You">
+  <meta property="og:title" content="Make a little character of yourself">
   <meta property="og:description" content="Build your own little doodle character, then save it as a profile picture.">
   <meta property="og:url" content="https://synathakkar.space/character-maker/">
   <meta property="og:image" content="https://synathakkar.space/character-maker/og-image.png">
@@ -27,31 +27,35 @@
 </head>
 <body>
   <main class="maker" id="maker">
-    <h1 class="title">make a little you</h1>
+    <h1 class="title">make a little character of yourself</h1>
 
-    <div class="stage">
-      <button class="arrow arrow-left" id="prev" aria-label="Previous option">&lt;</button>
-      <div class="frame">
-        <canvas id="canvas" width="1000" height="1000" aria-label="Your character"></canvas>
-        <div class="loading" id="loading">drawing…</div>
+    <div class="stage-wrap">
+      <div class="stage">
+        <button class="arrow arrow-left" id="prev" aria-label="Previous option">&lsaquo;</button>
+        <div class="frame">
+          <canvas id="canvas" width="1000" height="1000" aria-label="Your character"></canvas>
+          <div class="loading" id="loading">drawing…</div>
+        </div>
+        <button class="arrow arrow-right" id="next" aria-label="Next option">&rsaquo;</button>
       </div>
-      <button class="arrow arrow-right" id="next" aria-label="Next option">&gt;</button>
     </div>
 
-    <div class="actions">
-      <button class="icon-btn" id="undo" aria-label="Undo" title="Undo">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 11l5 4M4.5 11H15a5 5 0 0 1 0 10h-3"/></svg>
-      </button>
-      <button class="btn" id="random">Random</button>
-      <button class="btn" id="save">Save</button>
-      <button class="icon-btn" id="reset" aria-label="Start over" title="Start over">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>
-      </button>
-    </div>
+    <div class="panel">
+      <div class="actions">
+        <button class="icon-btn" id="undo" aria-label="Undo" title="Undo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 11l5 4M4.5 11H15a5 5 0 0 1 0 10h-3"/></svg>
+        </button>
+        <button class="btn" id="random">Random</button>
+        <button class="btn" id="save">Save</button>
+        <button class="icon-btn" id="reset" aria-label="Start over" title="Start over">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>
+        </button>
+      </div>
 
-    <nav class="tabs" id="tabs" aria-label="Parts"></nav>
-    <div class="options" id="options" role="listbox" aria-label="Options"></div>
-    <div class="swatches" id="swatches" role="listbox" aria-label="Colours"></div>
+      <nav class="tabs" id="tabs" aria-label="Parts"></nav>
+      <div class="options" id="options" role="listbox" aria-label="Options"></div>
+      <div class="swatches" id="swatches" role="listbox" aria-label="Colours"></div>
+    </div>
   </main>
 
   <div class="modal" id="modal" hidden>

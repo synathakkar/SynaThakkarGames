@@ -51,7 +51,7 @@ window.CHARACTER_PARTS = {
     "#f2d06b",
     "#ffffff"
    ],
-   "defaultColor": "#f29ac0",
+   "defaultColor": "#f6d0b1",
    "colorFrom": null,
    "allowNone": false,
    "lineOpacity": 1,
@@ -115,6 +115,66 @@ window.CHARACTER_PARTS = {
        "line": "assets/sprites/head/wide-line.png"
       }
      ]
+    },
+    {
+     "id": "long",
+     "layers": [
+      {
+       "z": "head",
+       "fill": "assets/sprites/head/long-fill.png",
+       "line": "assets/sprites/head/long-line.png"
+      }
+     ]
+    },
+    {
+     "id": "heart",
+     "layers": [
+      {
+       "z": "head",
+       "fill": "assets/sprites/head/heart-fill.png",
+       "line": "assets/sprites/head/heart-line.png"
+      }
+     ]
+    },
+    {
+     "id": "diamond",
+     "layers": [
+      {
+       "z": "head",
+       "fill": "assets/sprites/head/diamond-fill.png",
+       "line": "assets/sprites/head/diamond-line.png"
+      }
+     ]
+    },
+    {
+     "id": "chubby",
+     "layers": [
+      {
+       "z": "head",
+       "fill": "assets/sprites/head/chubby-fill.png",
+       "line": "assets/sprites/head/chubby-line.png"
+      }
+     ]
+    },
+    {
+     "id": "blob",
+     "layers": [
+      {
+       "z": "head",
+       "fill": "assets/sprites/head/blob-fill.png",
+       "line": "assets/sprites/head/blob-line.png"
+      }
+     ]
+    },
+    {
+     "id": "soft",
+     "layers": [
+      {
+       "z": "head",
+       "fill": "assets/sprites/head/soft-fill.png",
+       "line": "assets/sprites/head/soft-line.png"
+      }
+     ]
     }
    ],
    "defaultOption": "round"
@@ -175,6 +235,74 @@ window.CHARACTER_PARTS = {
        "z": "ears",
        "fill": "assets/sprites/ears/bunny-fill.png",
        "line": "assets/sprites/ears/bunny-line.png"
+      }
+     ]
+    },
+    {
+     "id": "mouse",
+     "layers": [
+      {
+       "z": "ears",
+       "fill": "assets/sprites/ears/mouse-fill.png",
+       "line": "assets/sprites/ears/mouse-line.png"
+      }
+     ]
+    },
+    {
+     "id": "dog",
+     "layers": [
+      {
+       "z": "ears",
+       "fill": "assets/sprites/ears/dog-fill.png",
+       "line": "assets/sprites/ears/dog-line.png"
+      }
+     ]
+    },
+    {
+     "id": "fox",
+     "layers": [
+      {
+       "z": "ears",
+       "fill": "assets/sprites/ears/fox-fill.png",
+       "line": "assets/sprites/ears/fox-line.png"
+      }
+     ]
+    },
+    {
+     "id": "pointy",
+     "layers": [
+      {
+       "z": "ears",
+       "fill": "assets/sprites/ears/pointy-fill.png",
+       "line": "assets/sprites/ears/pointy-line.png"
+      }
+     ]
+    },
+    {
+     "id": "horns",
+     "layers": [
+      {
+       "z": "ears",
+       "line": "assets/sprites/ears/horns-line.png"
+      }
+     ]
+    },
+    {
+     "id": "antennae",
+     "layers": [
+      {
+       "z": "ears",
+       "line": "assets/sprites/ears/antennae-line.png"
+      }
+     ]
+    },
+    {
+     "id": "fins",
+     "layers": [
+      {
+       "z": "ears",
+       "fill": "assets/sprites/ears/fins-fill.png",
+       "line": "assets/sprites/ears/fins-line.png"
       }
      ]
     }
@@ -264,6 +392,60 @@ window.CHARACTER_PARTS = {
        "line": "assets/sprites/eyes/shades-line.png"
       }
      ]
+    },
+    {
+     "id": "angry",
+     "layers": [
+      {
+       "z": "eyes",
+       "line": "assets/sprites/eyes/angry-line.png"
+      }
+     ]
+    },
+    {
+     "id": "worried",
+     "layers": [
+      {
+       "z": "eyes",
+       "line": "assets/sprites/eyes/worried-line.png"
+      }
+     ]
+    },
+    {
+     "id": "hearts",
+     "layers": [
+      {
+       "z": "eyes",
+       "line": "assets/sprites/eyes/hearts-line.png"
+      }
+     ]
+    },
+    {
+     "id": "stars",
+     "layers": [
+      {
+       "z": "eyes",
+       "line": "assets/sprites/eyes/stars-line.png"
+      }
+     ]
+    },
+    {
+     "id": "sparkly",
+     "layers": [
+      {
+       "z": "eyes",
+       "line": "assets/sprites/eyes/sparkly-line.png"
+      }
+     ]
+    },
+    {
+     "id": "crosses",
+     "layers": [
+      {
+       "z": "eyes",
+       "line": "assets/sprites/eyes/crosses-line.png"
+      }
+     ]
     }
    ],
    "defaultOption": "dots"
@@ -328,6 +510,60 @@ window.CHARACTER_PARTS = {
       {
        "z": "nose",
        "line": "assets/sprites/nose/clown-line.png"
+      }
+     ]
+    },
+    {
+     "id": "snout",
+     "layers": [
+      {
+       "z": "nose",
+       "line": "assets/sprites/nose/snout-line.png"
+      }
+     ]
+    },
+    {
+     "id": "pointy",
+     "layers": [
+      {
+       "z": "nose",
+       "line": "assets/sprites/nose/pointy-line.png"
+      }
+     ]
+    },
+    {
+     "id": "kitty",
+     "layers": [
+      {
+       "z": "nose",
+       "line": "assets/sprites/nose/kitty-line.png"
+      }
+     ]
+    },
+    {
+     "id": "dot",
+     "layers": [
+      {
+       "z": "nose",
+       "line": "assets/sprites/nose/dot-line.png"
+      }
+     ]
+    },
+    {
+     "id": "big",
+     "layers": [
+      {
+       "z": "nose",
+       "line": "assets/sprites/nose/big-line.png"
+      }
+     ]
+    },
+    {
+     "id": "wide",
+     "layers": [
+      {
+       "z": "nose",
+       "line": "assets/sprites/nose/wide-line.png"
       }
      ]
     }
@@ -421,6 +657,51 @@ window.CHARACTER_PARTS = {
        "z": "mouth",
        "fill": "assets/sprites/mouth/tongue-fill.png",
        "line": "assets/sprites/mouth/tongue-line.png"
+      }
+     ]
+    },
+    {
+     "id": "smirk",
+     "layers": [
+      {
+       "z": "mouth",
+       "line": "assets/sprites/mouth/smirk-line.png"
+      }
+     ]
+    },
+    {
+     "id": "laugh",
+     "layers": [
+      {
+       "z": "mouth",
+       "line": "assets/sprites/mouth/laugh-line.png"
+      }
+     ]
+    },
+    {
+     "id": "fangs",
+     "layers": [
+      {
+       "z": "mouth",
+       "line": "assets/sprites/mouth/fangs-line.png"
+      }
+     ]
+    },
+    {
+     "id": "wavy",
+     "layers": [
+      {
+       "z": "mouth",
+       "line": "assets/sprites/mouth/wavy-line.png"
+      }
+     ]
+    },
+    {
+     "id": "kiss",
+     "layers": [
+      {
+       "z": "mouth",
+       "line": "assets/sprites/mouth/kiss-line.png"
       }
      ]
     }
@@ -542,6 +823,81 @@ window.CHARACTER_PARTS = {
        "line": "assets/sprites/hair/pigtails-2-line.png"
       }
      ]
+    },
+    {
+     "id": "ponytail",
+     "layers": [
+      {
+       "z": "hairBack",
+       "fill": "assets/sprites/hair/ponytail-1-fill.png",
+       "line": "assets/sprites/hair/ponytail-1-line.png"
+      },
+      {
+       "z": "hairFront",
+       "fill": "assets/sprites/hair/ponytail-2-fill.png",
+       "line": "assets/sprites/hair/ponytail-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "mohawk",
+     "layers": [
+      {
+       "z": "hairFront",
+       "fill": "assets/sprites/hair/mohawk-fill.png",
+       "line": "assets/sprites/hair/mohawk-line.png"
+      }
+     ]
+    },
+    {
+     "id": "sidepart",
+     "layers": [
+      {
+       "z": "hairFront",
+       "fill": "assets/sprites/hair/sidepart-fill.png",
+       "line": "assets/sprites/hair/sidepart-line.png"
+      }
+     ]
+    },
+    {
+     "id": "braids",
+     "layers": [
+      {
+       "z": "hairBack",
+       "fill": "assets/sprites/hair/braids-1-fill.png",
+       "line": "assets/sprites/hair/braids-1-line.png"
+      },
+      {
+       "z": "hairFront",
+       "fill": "assets/sprites/hair/braids-2-fill.png",
+       "line": "assets/sprites/hair/braids-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "spacebuns",
+     "layers": [
+      {
+       "z": "hairBack",
+       "fill": "assets/sprites/hair/spacebuns-1-fill.png",
+       "line": "assets/sprites/hair/spacebuns-1-line.png"
+      },
+      {
+       "z": "hairFront",
+       "fill": "assets/sprites/hair/spacebuns-2-fill.png",
+       "line": "assets/sprites/hair/spacebuns-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "bowl",
+     "layers": [
+      {
+       "z": "hairFront",
+       "fill": "assets/sprites/hair/bowl-fill.png",
+       "line": "assets/sprites/hair/bowl-line.png"
+      }
+     ]
     }
    ],
    "defaultOption": null
@@ -637,6 +993,84 @@ window.CHARACTER_PARTS = {
        "line": "assets/sprites/shirt/cloak-2-line.png"
       }
      ]
+    },
+    {
+     "id": "turtleneck",
+     "layers": [
+      {
+       "z": "shirt",
+       "fill": "assets/sprites/shirt/turtleneck-1-fill.png",
+       "line": "assets/sprites/shirt/turtleneck-1-line.png"
+      },
+      {
+       "z": "shirt",
+       "fill": "assets/sprites/shirt/turtleneck-2-fill.png",
+       "line": "assets/sprites/shirt/turtleneck-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "tank",
+     "layers": [
+      {
+       "z": "shirt",
+       "fill": "assets/sprites/shirt/tank-fill.png",
+       "line": "assets/sprites/shirt/tank-line.png"
+      }
+     ]
+    },
+    {
+     "id": "overalls",
+     "layers": [
+      {
+       "z": "shirt",
+       "fill": "assets/sprites/shirt/overalls-1-fill.png",
+       "line": "assets/sprites/shirt/overalls-1-line.png"
+      },
+      {
+       "z": "shirt",
+       "line": "assets/sprites/shirt/overalls-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "zigzag",
+     "layers": [
+      {
+       "z": "shirt",
+       "fill": "assets/sprites/shirt/zigzag-fill.png",
+       "line": "assets/sprites/shirt/zigzag-line.png"
+      }
+     ]
+    },
+    {
+     "id": "jacket",
+     "layers": [
+      {
+       "z": "shirt",
+       "fill": "assets/sprites/shirt/jacket-fill.png",
+       "line": "assets/sprites/shirt/jacket-line.png"
+      }
+     ]
+    },
+    {
+     "id": "bowtie",
+     "layers": [
+      {
+       "z": "shirt",
+       "fill": "assets/sprites/shirt/bowtie-1-fill.png",
+       "line": "assets/sprites/shirt/bowtie-1-line.png"
+      },
+      {
+       "z": "shirt",
+       "fill": "assets/sprites/shirt/bowtie-2-fill.png",
+       "line": "assets/sprites/shirt/bowtie-2-line.png"
+      },
+      {
+       "z": "shirt",
+       "line": "assets/sprites/shirt/bowtie-3-line.png"
+      }
+     ]
     }
    ],
    "defaultOption": null
@@ -717,6 +1151,60 @@ window.CHARACTER_PARTS = {
       {
        "z": "face",
        "line": "assets/sprites/face/mole-line.png"
+      }
+     ]
+    },
+    {
+     "id": "moustache",
+     "layers": [
+      {
+       "z": "face",
+       "line": "assets/sprites/face/moustache-line.png"
+      }
+     ]
+    },
+    {
+     "id": "goatee",
+     "layers": [
+      {
+       "z": "face",
+       "line": "assets/sprites/face/goatee-line.png"
+      }
+     ]
+    },
+    {
+     "id": "bandaid",
+     "layers": [
+      {
+       "z": "face",
+       "line": "assets/sprites/face/bandaid-line.png"
+      }
+     ]
+    },
+    {
+     "id": "tears",
+     "layers": [
+      {
+       "z": "face",
+       "line": "assets/sprites/face/tears-line.png"
+      }
+     ]
+    },
+    {
+     "id": "heart",
+     "layers": [
+      {
+       "z": "face",
+       "line": "assets/sprites/face/heart-line.png"
+      }
+     ]
+    },
+    {
+     "id": "sweat",
+     "layers": [
+      {
+       "z": "face",
+       "line": "assets/sprites/face/sweat-line.png"
       }
      ]
     }
@@ -843,6 +1331,80 @@ window.CHARACTER_PARTS = {
        "line": "assets/sprites/hat/flower-line.png"
       }
      ]
+    },
+    {
+     "id": "tophat",
+     "layers": [
+      {
+       "z": "hat",
+       "fill": "assets/sprites/hat/tophat-1-fill.png",
+       "line": "assets/sprites/hat/tophat-1-line.png"
+      },
+      {
+       "z": "hat",
+       "fill": "assets/sprites/hat/tophat-2-fill.png",
+       "line": "assets/sprites/hat/tophat-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "beret",
+     "layers": [
+      {
+       "z": "hat",
+       "fill": "assets/sprites/hat/beret-fill.png",
+       "line": "assets/sprites/hat/beret-line.png"
+      }
+     ]
+    },
+    {
+     "id": "chef",
+     "layers": [
+      {
+       "z": "hat",
+       "fill": "assets/sprites/hat/chef-1-fill.png",
+       "line": "assets/sprites/hat/chef-1-line.png"
+      },
+      {
+       "z": "hat",
+       "fill": "assets/sprites/hat/chef-2-fill.png",
+       "line": "assets/sprites/hat/chef-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "halo",
+     "layers": [
+      {
+       "z": "hat",
+       "line": "assets/sprites/hat/halo-line.png"
+      }
+     ]
+    },
+    {
+     "id": "bucket",
+     "layers": [
+      {
+       "z": "hat",
+       "fill": "assets/sprites/hat/bucket-1-fill.png",
+       "line": "assets/sprites/hat/bucket-1-line.png"
+      },
+      {
+       "z": "hat",
+       "fill": "assets/sprites/hat/bucket-2-fill.png",
+       "line": "assets/sprites/hat/bucket-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "headband",
+     "layers": [
+      {
+       "z": "hat",
+       "fill": "assets/sprites/hat/headband-fill.png",
+       "line": "assets/sprites/hat/headband-line.png"
+      }
+     ]
     }
    ],
    "defaultOption": null
@@ -948,6 +1510,82 @@ window.CHARACTER_PARTS = {
        "line": "assets/sprites/item/sparkles-line.png"
       }
      ]
+    },
+    {
+     "id": "icecream",
+     "layers": [
+      {
+       "z": "item",
+       "line": "assets/sprites/item/icecream-1-line.png"
+      },
+      {
+       "z": "item",
+       "fill": "assets/sprites/item/icecream-2-fill.png",
+       "line": "assets/sprites/item/icecream-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "lollipop",
+     "layers": [
+      {
+       "z": "item",
+       "line": "assets/sprites/item/lollipop-1-line.png"
+      },
+      {
+       "z": "item",
+       "fill": "assets/sprites/item/lollipop-2-fill.png",
+       "line": "assets/sprites/item/lollipop-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "controller",
+     "layers": [
+      {
+       "z": "item",
+       "fill": "assets/sprites/item/controller-fill.png",
+       "line": "assets/sprites/item/controller-line.png"
+      }
+     ]
+    },
+    {
+     "id": "paintbrush",
+     "layers": [
+      {
+       "z": "item",
+       "line": "assets/sprites/item/paintbrush-1-line.png"
+      },
+      {
+       "z": "item",
+       "fill": "assets/sprites/item/paintbrush-2-fill.png",
+       "line": "assets/sprites/item/paintbrush-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "bubbletea",
+     "layers": [
+      {
+       "z": "item",
+       "line": "assets/sprites/item/bubbletea-1-line.png"
+      },
+      {
+       "z": "item",
+       "fill": "assets/sprites/item/bubbletea-2-fill.png",
+       "line": "assets/sprites/item/bubbletea-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "book",
+     "layers": [
+      {
+       "z": "item",
+       "fill": "assets/sprites/item/book-fill.png",
+       "line": "assets/sprites/item/book-line.png"
+      }
+     ]
     }
    ],
    "defaultOption": null
@@ -1028,6 +1666,76 @@ window.CHARACTER_PARTS = {
        "z": "scene",
        "fill": "assets/sprites/scene/hearts-fill.png",
        "line": "assets/sprites/scene/hearts-line.png"
+      }
+     ]
+    },
+    {
+     "id": "checks",
+     "layers": [
+      {
+       "z": "scene",
+       "fill": "assets/sprites/scene/checks-fill.png",
+       "line": "assets/sprites/scene/checks-line.png"
+      }
+     ]
+    },
+    {
+     "id": "waves",
+     "layers": [
+      {
+       "z": "scene",
+       "fill": "assets/sprites/scene/waves-fill.png",
+       "line": "assets/sprites/scene/waves-line.png"
+      }
+     ]
+    },
+    {
+     "id": "zigzag",
+     "layers": [
+      {
+       "z": "scene",
+       "fill": "assets/sprites/scene/zigzag-fill.png",
+       "line": "assets/sprites/scene/zigzag-line.png"
+      }
+     ]
+    },
+    {
+     "id": "sunburst",
+     "layers": [
+      {
+       "z": "scene",
+       "fill": "assets/sprites/scene/sunburst-fill.png",
+       "line": "assets/sprites/scene/sunburst-line.png"
+      }
+     ]
+    },
+    {
+     "id": "confetti",
+     "layers": [
+      {
+       "z": "scene",
+       "fill": "assets/sprites/scene/confetti-fill.png",
+       "line": "assets/sprites/scene/confetti-line.png"
+      }
+     ]
+    },
+    {
+     "id": "flowers",
+     "layers": [
+      {
+       "z": "scene",
+       "fill": "assets/sprites/scene/flowers-fill.png",
+       "line": "assets/sprites/scene/flowers-line.png"
+      }
+     ]
+    },
+    {
+     "id": "clouds",
+     "layers": [
+      {
+       "z": "scene",
+       "fill": "assets/sprites/scene/clouds-fill.png",
+       "line": "assets/sprites/scene/clouds-line.png"
       }
      ]
     }

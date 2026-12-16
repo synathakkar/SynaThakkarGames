@@ -166,7 +166,7 @@
       b.textContent = c.label;
       b.setAttribute('role', 'tab');
       b.dataset.cat = c.id;
-      b.addEventListener('click', () => { current = c.id; refresh(); b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); });
+      b.addEventListener('click', () => { current = c.id; refresh(); });
       tabs.appendChild(b);
     }
   }
@@ -189,7 +189,7 @@
           b.innerHTML = '<span class="none">none</span>';
         } else {
           const cv = document.createElement('canvas');
-          cv.width = cv.height = 108;
+          cv.width = cv.height = 150;
           cv.dataset.opt = id;
           b.appendChild(cv);
         }
@@ -203,7 +203,6 @@
     for (const b of box.children) {
       const sel = (b.dataset.opt || null) === state[c.id].option;
       b.setAttribute('aria-selected', sel);
-      if (sel) b.scrollIntoView({ inline: 'nearest', block: 'nearest' });
     }
   }
 
