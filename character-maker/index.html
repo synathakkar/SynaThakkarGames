@@ -20,9 +20,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/sprites/head/round-line.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/aayansh.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,7 +32,7 @@
         <button class="arrow arrow-left" id="prev" aria-label="Previous option">&lsaquo;</button>
         <div class="frame">
           <canvas id="canvas" width="1000" height="1000" aria-label="Your character"></canvas>
-          <div class="loading" id="loading">drawing…</div>
+          <div class="loading" id="loading">drawing...</div>
         </div>
         <button class="arrow arrow-right" id="next" aria-label="Next option">&rsaquo;</button>
       </div>
