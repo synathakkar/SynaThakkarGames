@@ -2,13 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // Shared link without a trailing slash (/character-maker) -> add it, so the
+    // page's relative files (style.css, sprites) load from the right folder.
+    if (/\/character-maker$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Make a Little You — Character Maker</title>
   <meta name="claude:search" content="A hand-drawn doodle character maker. Pick a head, ears, eyes, nose, mouth, hair, shirt, face extras, hat, item and background scene, recolour each part from swatches, hit Random for surprises, then save the portrait as a profile picture. Thick black ink lines, flat pastel and bold colours on cream paper, like an avatar or dress-up creator.">
   <meta name="description" content="Build your own little doodle character, then save it as a profile picture.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Make a Little You">
+  <meta property="og:description" content="Build your own little doodle character, then save it as a profile picture.">
+  <meta property="og:url" content="https://synathakkar.space/character-maker/">
+  <meta property="og:image" content="https://synathakkar.space/character-maker/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/sprites/head/round-line.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>

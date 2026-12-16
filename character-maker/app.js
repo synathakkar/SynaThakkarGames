@@ -223,7 +223,14 @@
       b.setAttribute('aria-label', 'colour ' + col);
       b.setAttribute('aria-selected', state[owner.id].color === col);
       b.addEventListener('click', () => {
-        if (state[owner.id].color !== col) commit(s => { s[owner.id] = { ...s[owner.id], color: col }; });
+        // Picking a colour while this part is "none" switches on its first option,
+        // so the colour has something to show on (e.g. scene -> plain background).
+        const needsOption = state[c.id].option === null && c.options.length;
+        if (state[owner.id].color === col && !needsOption) return;
+        commit(s => {
+          s[owner.id] = { ...s[owner.id], color: col };
+          if (needsOption) s[c.id] = { ...s[c.id], option: c.options[0].id };
+        });
       });
       box.appendChild(b);
     }
