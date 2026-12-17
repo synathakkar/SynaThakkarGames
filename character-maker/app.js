@@ -10,6 +10,15 @@
   const catById = Object.fromEntries(cats.map(c => [c.id, c]));
   const zIndex = Object.fromEntries(P.zOrder.map((z, i) => [z, i]));
 
+  // "About me" bits for the card. \uFE0E keeps the zodiac symbols as plain text, not emoji.
+  const ZODIAC = [['aries', '\u2648'], ['taurus', '\u2649'], ['gemini', '\u264A'], ['cancer', '\u264B'], ['leo', '\u264C'], ['virgo', '\u264D'],
+    ['libra', '\u264E'], ['scorpio', '\u264F'], ['sagittarius', '\u2650'], ['capricorn', '\u2651'], ['aquarius', '\u2652'], ['pisces', '\u2653']]
+    .map(([id, sym]) => ({ id, sym: sym + '\uFE0E' }));
+  const TRAITS = ['snack goblin', 'chronically online', 'main character', 'plant parent', 'sleepy forever', 'chaos gremlin',
+    'overthinker', 'cat person', 'dog person', 'coffee addict', 'night owl', 'drama queen', 'bookworm', 'gamer', 'big hugger', 'always late'];
+  const MAX_TRAITS = 3;
+  const TAG_COLORS = ['#f6d9a8', '#f4b6c2', '#b9dcf2', '#c7e6b4', '#d9c6ef'];
+
   const $ = id => document.getElementById(id);
   const canvas = $('canvas');
   const ctx = canvas.getContext('2d');
@@ -20,6 +29,8 @@
       option: c.defaultOption,
       color: c.defaultColor || (c.palette && c.palette[0]) || null,
     }])),
+    zodiac: null,
+    traits: [],
   });
   let state = defaults();
   let current = cats[0].id;
@@ -245,11 +256,30 @@
     }
   }
 
+  function chip(html, pressed, onClick) {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.innerHTML = html;
+    b.setAttribute('aria-pressed', pressed);
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  function buildAbout() {
+    $('zodiac').replaceChildren(...ZODIAC.map(z => chip(`<span class="sym" aria-hidden="true">${z.sym}</span>${z.id}`, state.zodiac === z.id,
+      () => commit(s => { s.zodiac = s.zodiac === z.id ? null : z.id; }))));
+    $('traits').replaceChildren(...TRAITS.map(t => chip(t, state.traits.includes(t), () => commit(s => {
+      if (s.traits.includes(t)) s.traits = s.traits.filter(x => x !== t);
+      else s.traits = [...s.traits, t].slice(-MAX_TRAITS); // a 4th pick replaces the oldest
+    }))));
+  }
+
   function refresh() {
     for (const t of $('tabs').children) t.setAttribute('aria-selected', t.dataset.cat === current);
     $('optLabel').textContent = catById[current].label + ':';
     buildOptions();
     buildSwatches();
+    buildAbout();
     $('undo').disabled = history.length === 0;
     render();
     renderThumbs();
@@ -274,17 +304,39 @@
           color: c.palette ? pick(c.palette) : null,
         };
       }
+      s.zodiac = pick(ZODIAC).id;
+      s.traits = [...TRAITS].sort(() => Math.random() - 0.5).slice(0, 2 + Math.floor(Math.random() * 2));
     });
   }
 
   // ---------------- saving ----------------
   const charName = () => $('name').value.trim();
 
-  // The saved picture is a little character card: name and portrait.
+  // Lays the trait tags out in centred rows; returns the rows.
+  function tagRows(o, maxW) {
+    const rows = [[]];
+    let w = 0;
+    for (const t of state.traits) {
+      const tw = o.measureText(t).width + 56;
+      if (rows[rows.length - 1].length && w + 18 + tw > maxW) { rows.push([]); w = 0; }
+      w += (rows[rows.length - 1].length ? 18 : 0) + tw;
+      rows[rows.length - 1].push({ t, tw });
+    }
+    return state.traits.length ? rows : [];
+  }
+
+  // The saved picture is a little character card: name, portrait, zodiac and trait tags.
   async function finalImage() {
     await render(); // make sure the on-screen canvas is up to date
     try { await document.fonts.load(`700 80px ${FONT}`); } catch (e) { /* falls back */ }
-    const W = 1000, H = 1120;
+    const W = 1000;
+    const tagFont = `700 42px ${FONT}, "Comic Sans MS", cursive`;
+    const measure = document.createElement('canvas').getContext('2d');
+    measure.font = tagFont;
+    const rows = tagRows(measure, W - 180);
+    const zodiac = ZODIAC.find(z => z.id === state.zodiac);
+    const extra = (zodiac ? 80 : 0) + rows.length * 84 + (zodiac || rows.length ? 30 : 0);
+    const H = 1120 + extra;
     const out = document.createElement('canvas');
     out.width = W; out.height = H;
     const o = out.getContext('2d');
@@ -310,6 +362,37 @@
     o.drawImage(canvas, px, py, ps, ps);
     o.lineWidth = 10; o.strokeRect(px, py, ps, ps);
 
+    let y = py + ps + 50;
+    if (zodiac) {
+      o.textAlign = 'center';
+      o.fillStyle = INK;
+      o.font = `700 54px ${FONT}, "Comic Sans MS", cursive`;
+      o.fillText(`${zodiac.sym} ${zodiac.id.toUpperCase()} ${zodiac.sym}`, W / 2, y + 44);
+      y += 80;
+    }
+    o.font = tagFont;
+    o.textBaseline = 'middle';
+    let n = 0;
+    for (const row of rows) {
+      const rw = row.reduce((a, r) => a + r.tw, 0) + 18 * (row.length - 1);
+      let x = (W - rw) / 2;
+      for (const { t, tw } of row) {
+        const h = 64, tilt = (n % 2 ? 1 : -1) * 0.025;
+        o.save();
+        o.translate(x + tw / 2, y + h / 2);
+        o.rotate(tilt);
+        o.beginPath();
+        o.roundRect(-tw / 2, -h / 2, tw, h, h / 2);
+        o.fillStyle = TAG_COLORS[n % TAG_COLORS.length];
+        o.fill();
+        o.lineWidth = 5; o.strokeStyle = INK; o.stroke();
+        o.fillStyle = INK; o.textAlign = 'center';
+        o.fillText(t, 0, 2);
+        o.restore();
+        x += tw + 18; n++;
+      }
+      y += 84;
+    }
     return out;
   }
 
