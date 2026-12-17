@@ -36,3 +36,10 @@ scene, back hair, body, neck, shirt, ears, head, eyes, nose, mouth, face extras,
 front hair, hat, item.
 
 Hair has two layers: `hairBack` (behind the head, such as long hair) and `hairFront` (fringe, over the face).
+
+## Hats and ears
+
+In `parts.js`, ears that sit on top of the head (cat, bear, bunny…) are marked
+`"top": true`, and hats that cover the top of the head (cap, beanie, top hat…)
+are marked `"coversTop": true`. When both are picked, the ears are hidden under
+the hat. Keep those flags on your own drawings, or tell me which ones need them.

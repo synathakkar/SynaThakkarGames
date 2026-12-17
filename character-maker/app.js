@@ -3,7 +3,10 @@
 
   const P = window.CHARACTER_PARTS;
   const SIZE = P.size;
-  const PAPER = '#f4f0e6';
+  const PAPER = '#fbf6ea';
+  const FONT = 'Gaegu';
+  const STATS = [['cute', 'cuteness'], ['chaos', 'chaos'], ['brains', 'brains']];
+  const STAT_MAX = 8;
   const INK = '#1d1d1f';
   const cats = P.categories;
   const catById = Object.fromEntries(cats.map(c => [c.id, c]));
@@ -14,10 +17,13 @@
   const ctx = canvas.getContext('2d');
 
   // ---------------- state ----------------
-  const defaults = () => Object.fromEntries(cats.map(c => [c.id, {
-    option: c.defaultOption,
-    color: c.defaultColor || (c.palette && c.palette[0]) || null,
-  }]));
+  const defaults = () => ({
+    ...Object.fromEntries(cats.map(c => [c.id, {
+      option: c.defaultOption,
+      color: c.defaultColor || (c.palette && c.palette[0]) || null,
+    }])),
+    stats: { cute: 6, chaos: 3, brains: 4 },
+  });
   let state = defaults();
   let current = cats[0].id;
   const history = [];
@@ -72,10 +78,13 @@
     let order = 0;
     const push = (layers, color, lineOpacity) => layers.forEach(l => out.push({ ...l, color, lineOpacity, order: order++ }));
     if (!onlyCat) push(P.base.layers, st[P.base.colorFrom].color, 1);
+    const hat = catById.hat && catById.hat.options.find(o => o.id === st.hat.option);
     for (const c of cats) {
       if (onlyCat && c.id !== onlyCat) continue;
       const opt = c.options.find(o => o.id === st[c.id].option);
       if (!opt) continue;
+      // A hat that covers the top of the head hides ears that sit up there.
+      if (!onlyCat && opt.top && hat && hat.coversTop) continue;
       const color = c.colorFrom ? st[c.colorFrom].color : st[c.id].color;
       push(opt.layers, color || '#ffffff', c.lineOpacity);
     }
@@ -213,6 +222,7 @@
     const owner = c.colorFrom ? catById[c.colorFrom] : c;
     const pal = owner.palette;
     box.classList.toggle('empty', !pal);
+    document.querySelector('.swatch-lbl').hidden = !pal;
     if (!pal) return;
     for (const col of pal) {
       const b = document.createElement('button');
@@ -235,8 +245,39 @@
     }
   }
 
+  function buildStats() {
+    const box = $('stats');
+    box.innerHTML = '';
+    for (const [key, label] of STATS) {
+      const row = document.createElement('div');
+      row.className = 'stat';
+      const name = document.createElement('div');
+      name.className = 'lbl';
+      name.textContent = label + ':';
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', label);
+      for (let i = 1; i <= STAT_MAX; i++) {
+        const cell = document.createElement('button');
+        cell.className = 'cell';
+        cell.setAttribute('aria-label', `${label} ${i} of ${STAT_MAX}`);
+        cell.setAttribute('aria-pressed', i <= state.stats[key]);
+        cell.addEventListener('click', () => {
+          const v = state.stats[key] === i ? i - 1 : i; // tap the last filled cell to lower it
+          commit(s => { s.stats = { ...s.stats, [key]: v }; });
+        });
+        bar.appendChild(cell);
+      }
+      row.append(name, bar);
+      box.appendChild(row);
+    }
+  }
+
   function refresh() {
     for (const t of $('tabs').children) t.setAttribute('aria-selected', t.dataset.cat === current);
+    $('optLabel').textContent = catById[current].label + ':';
+    buildStats();
     buildOptions();
     buildSwatches();
     $('undo').disabled = history.length === 0;
@@ -263,22 +304,63 @@
           color: c.palette ? pick(c.palette) : null,
         };
       }
+      s.stats = Object.fromEntries(STATS.map(([k]) => [k, 1 + Math.floor(Math.random() * STAT_MAX)]));
     });
   }
 
   // ---------------- saving ----------------
+  const charName = () => $('name').value.trim();
+
+  // The saved picture is a little character card: name, portrait and stats.
   async function finalImage() {
     await render(); // make sure the on-screen canvas is up to date
+    try { await document.fonts.load(`700 80px ${FONT}`); } catch (e) { /* falls back */ }
+    const W = 1000, H = 1380;
     const out = document.createElement('canvas');
-    out.width = out.height = SIZE;
+    out.width = W; out.height = H;
     const o = out.getContext('2d');
-    o.drawImage(canvas, 0, 0);
+    o.fillStyle = PAPER;
+    o.fillRect(0, 0, W, H);
     o.strokeStyle = INK;
-    o.lineWidth = 22;
     o.lineJoin = 'round';
-    o.strokeRect(11, 11, SIZE - 22, SIZE - 22);
+    o.lineWidth = 10; o.strokeRect(22, 22, W - 44, H - 44);
+    o.lineWidth = 4;  o.strokeRect(42, 42, W - 84, H - 84);
+
+    o.fillStyle = INK;
+    o.textAlign = 'center';
+    o.textBaseline = 'alphabetic';
+    const title = (charName() || 'a little me').toUpperCase();
+    let fs = 96;
+    o.font = `700 ${fs}px ${FONT}, "Comic Sans MS", cursive`;
+    while (o.measureText(title).width > W - 200 && fs > 40) { fs -= 4; o.font = `700 ${fs}px ${FONT}, "Comic Sans MS", cursive`; }
+    o.fillText(title, W / 2, 150);
+    o.lineWidth = 6; o.lineCap = 'round';
+    o.beginPath(); o.moveTo(W / 2 - 120, 176); o.quadraticCurveTo(W / 2, 186, W / 2 + 120, 174); o.stroke();
+
+    const px = 90, py = 210, ps = 820;
+    o.drawImage(canvas, px, py, ps, ps);
+    o.lineWidth = 10; o.strokeRect(px, py, ps, ps);
+
+    let y = py + ps + 60;
+    o.textAlign = 'left';
+    o.font = `700 46px ${FONT}, "Comic Sans MS", cursive`;
+    for (const [key, label] of STATS) {
+      o.fillStyle = INK;
+      o.fillText(label.toUpperCase() + ':', px, y + 36);
+      const bx = 400, bw = W - 90 - bx, bh = 46, cw = bw / STAT_MAX;
+      for (let i = 0; i < STAT_MAX; i++) {
+        o.fillStyle = i < state.stats[key] ? '#5d5a55' : '#fffdf6';
+        o.fillRect(bx + i * cw, y, cw, bh);
+      }
+      o.lineWidth = 4;
+      for (let i = 1; i < STAT_MAX; i++) { o.beginPath(); o.moveTo(bx + i * cw, y); o.lineTo(bx + i * cw, y + bh); o.stroke(); }
+      o.lineWidth = 6; o.strokeRect(bx, y, bw, bh);
+      y += 80;
+    }
     return out;
   }
+
+  const fileName = () => (charName().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-character') + '.png';
 
   let currentBlob = null;
   const wantsShare = file => !!(navigator.canShare && navigator.canShare({ files: [file] }) && matchMedia('(pointer: coarse)').matches);
@@ -294,20 +376,20 @@
     $('modal').hidden = false;
     $('back').focus();
     currentBlob = await new Promise(r => out.toBlob(r, 'image/png'));
-    const file = new File([currentBlob], 'my-character.png', { type: 'image/png' });
+    const file = new File([currentBlob], fileName(), { type: 'image/png' });
     $('download').textContent = wantsShare(file) ? 'Save to Photos' : 'Download';
     $('download').disabled = false;
   }
 
   async function download() {
     if (!currentBlob) return;
-    const file = new File([currentBlob], 'my-character.png', { type: 'image/png' });
+    const file = new File([currentBlob], fileName(), { type: 'image/png' });
     if (wantsShare(file)) {
       try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
     }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(currentBlob);
-    a.download = 'my-character.png';
+    a.download = fileName();
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -319,6 +401,7 @@
   $('next').addEventListener('click', () => step(1));
   $('random').addEventListener('click', randomise);
   $('reset').addEventListener('click', () => commit(s => Object.assign(s, defaults())));
+  $('name').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
   $('undo').addEventListener('click', () => { if (history.length) { state = JSON.parse(history.pop()); refresh(); } });
   $('save').addEventListener('click', openSave);
   $('download').addEventListener('click', download);
@@ -326,6 +409,7 @@
   $('modal').addEventListener('click', e => { if (e.target === $('modal')) $('modal').hidden = true; });
   document.addEventListener('keydown', e => {
     if (!$('modal').hidden) { if (e.key === 'Escape') $('modal').hidden = true; return; }
+    if (e.target.closest('input, textarea')) return; // typing a name shouldn't flip parts
     if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'ArrowRight') step(1);
     else if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); $('undo').click(); }

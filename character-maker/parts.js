@@ -210,6 +210,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "cat",
+     "top": true,
      "layers": [
       {
        "z": "ears",
@@ -220,6 +221,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "bear",
+     "top": true,
      "layers": [
       {
        "z": "ears",
@@ -230,6 +232,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "bunny",
+     "top": true,
      "layers": [
       {
        "z": "ears",
@@ -240,6 +243,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "mouse",
+     "top": true,
      "layers": [
       {
        "z": "ears",
@@ -260,6 +264,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "fox",
+     "top": true,
      "layers": [
       {
        "z": "ears",
@@ -280,6 +285,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "horns",
+     "top": true,
      "layers": [
       {
        "z": "ears",
@@ -289,6 +295,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "antennae",
+     "top": true,
      "layers": [
       {
        "z": "ears",
@@ -1235,6 +1242,7 @@ window.CHARACTER_PARTS = {
    "options": [
     {
      "id": "wizard",
+     "coversTop": true,
      "layers": [
       {
        "z": "hat",
@@ -1250,6 +1258,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "beanie",
+     "coversTop": true,
      "layers": [
       {
        "z": "hat",
@@ -1270,6 +1279,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "cap",
+     "coversTop": true,
      "layers": [
       {
        "z": "hat",
@@ -1334,6 +1344,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "tophat",
+     "coversTop": true,
      "layers": [
       {
        "z": "hat",
@@ -1349,6 +1360,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "beret",
+     "coversTop": true,
      "layers": [
       {
        "z": "hat",
@@ -1359,6 +1371,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "chef",
+     "coversTop": true,
      "layers": [
       {
        "z": "hat",
@@ -1383,6 +1396,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "bucket",
+     "coversTop": true,
      "layers": [
       {
        "z": "hat",
