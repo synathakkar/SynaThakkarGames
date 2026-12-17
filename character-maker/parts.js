@@ -68,6 +68,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "oval",
+     "hatY": -11,
      "layers": [
       {
        "z": "head",
@@ -78,6 +79,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "square",
+     "hatY": 4,
      "layers": [
       {
        "z": "head",
@@ -98,6 +100,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "egg",
+     "hatY": -5,
      "layers": [
       {
        "z": "head",
@@ -108,6 +111,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "wide",
+     "hatY": 11,
      "layers": [
       {
        "z": "head",
@@ -118,6 +122,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "long",
+     "hatY": -26,
      "layers": [
       {
        "z": "head",
@@ -128,6 +133,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "heart",
+     "hatY": -3,
      "layers": [
       {
        "z": "head",
@@ -148,6 +154,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "chubby",
+     "hatY": 6,
      "layers": [
       {
        "z": "head",
@@ -158,6 +165,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "blob",
+     "hatY": 3,
      "layers": [
       {
        "z": "head",
@@ -168,6 +176,7 @@ window.CHARACTER_PARTS = {
     },
     {
      "id": "soft",
+     "hatY": 2,
      "layers": [
       {
        "z": "head",

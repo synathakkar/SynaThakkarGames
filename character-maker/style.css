@@ -11,7 +11,7 @@
   --panel: #aba69c;       /* the window's grey body */
   --bar: #c8c2b5;         /* the window's title bar */
   --ink: #1d1d1f;
-  --fill: #5d5a55;        /* filled stat cells, selected tabs */
+  --fill: #5d5a55;        /* selected tabs */
   --accent: #d9542f;
   /* Swap this line to change the lettering everywhere. */
   --font: "Gaegu", "Chalkboard SE", "Comic Sans MS", cursive;
@@ -124,7 +124,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 
 .portrait-col, .controls-col { display: flex; flex-direction: column; gap: 8px; }
 /* Phones: let the portrait column's pieces join the main column, so the pinned
-   portrait stays in view all the way down to the stats. */
+   portrait stays in view all the way down the controls. */
 .portrait-col { display: contents; }
 .win-body { gap: 8px; }
 .controls-col { margin-top: 10px; }
@@ -283,30 +283,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
 }
 .sw[aria-selected="true"] { box-shadow: 0 0 0 3px var(--cream), 0 0 0 6px var(--ink); }
 
-/* ---------- stats ---------- */
-.stats { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
-.stat .lbl { margin-bottom: 4px; }
-.bar {
-  display: flex;
-  border: 3px solid var(--ink);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--cream);
-}
-.cell {
-  flex: 1;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-right: 3px solid var(--ink);
-  background: var(--cream);
-}
-.cell:last-child { border-right: 0; }
-.cell[aria-pressed="true"] { background: var(--fill); }
-
 /* Mouse / trackpad (Windows, Mac): hover feedback */
 @media (hover: hover) and (pointer: fine) {
-  .tab:hover:not([aria-selected="true"]), .opt:hover:not([aria-selected="true"]), .cell:hover:not([aria-pressed="true"]) { background: #f6ecd6; }
+  .tab:hover:not([aria-selected="true"]), .opt:hover:not([aria-selected="true"]) { background: #f6ecd6; }
   .btn:hover, .icon-btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
   .sw { transition: transform .1s; }
   .sw:hover { transform: scale(1.08); }
@@ -370,7 +349,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); ou
   box-shadow: 6px 7px 0 var(--ink);
   animation: pop .22s cubic-bezier(.2, 1.6, .5, 1);
 }
-.result canvas { width: 100%; aspect-ratio: 1000 / 1380; display: block; border-radius: 6px; border: 3px solid var(--ink); }
+.result canvas { width: 100%; aspect-ratio: 1000 / 1120; display: block; border-radius: 6px; border: 3px solid var(--ink); }
 .ready { font-size: 1.7rem; text-align: center; margin: 12px 0; }
 .card-actions { display: flex; gap: 10px; }
 .card-actions .btn { font-size: 1.35rem; }

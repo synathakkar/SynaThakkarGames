@@ -5,8 +5,6 @@
   const SIZE = P.size;
   const PAPER = '#fbf6ea';
   const FONT = 'Gaegu';
-  const STATS = [['cute', 'cuteness'], ['chaos', 'chaos'], ['brains', 'brains']];
-  const STAT_MAX = 8;
   const INK = '#1d1d1f';
   const cats = P.categories;
   const catById = Object.fromEntries(cats.map(c => [c.id, c]));
@@ -22,7 +20,6 @@
       option: c.defaultOption,
       color: c.defaultColor || (c.palette && c.palette[0]) || null,
     }])),
-    stats: { cute: 6, chaos: 3, brains: 4 },
   });
   let state = defaults();
   let current = cats[0].id;
@@ -76,9 +73,12 @@
   function layersFor(st, onlyCat) {
     const out = [];
     let order = 0;
-    const push = (layers, color, lineOpacity) => layers.forEach(l => out.push({ ...l, color, lineOpacity, order: order++ }));
+    const push = (layers, color, lineOpacity, dy) => layers.forEach(l => out.push({ ...l, color, lineOpacity, dy: dy || 0, order: order++ }));
     if (!onlyCat) push(P.base.layers, st[P.base.colorFrom].color, 1);
     const hat = catById.hat && catById.hat.options.find(o => o.id === st.hat.option);
+    // Hats are drawn for the round head; taller or flatter heads move them up or down.
+    const head = !onlyCat && catById.head && catById.head.options.find(o => o.id === st.head.option);
+    const hatY = (head && head.hatY) || 0;
     for (const c of cats) {
       if (onlyCat && c.id !== onlyCat) continue;
       const opt = c.options.find(o => o.id === st[c.id].option);
@@ -86,7 +86,7 @@
       // A hat that covers the top of the head hides ears that sit up there.
       if (!onlyCat && opt.top && hat && hat.coversTop) continue;
       const color = c.colorFrom ? st[c.colorFrom].color : st[c.id].color;
-      push(opt.layers, color || '#ffffff', c.lineOpacity);
+      push(opt.layers, color || '#ffffff', c.lineOpacity, c.id === 'hat' ? hatY : 0);
     }
     return out.sort((a, b) => (zIndex[a.z] - zIndex[b.z]) || (a.order - b.order));
   }
@@ -100,13 +100,13 @@
     for (const l of layers) {
       if (l.fill) {
         const img = await loadImg(l.fill);
-        if (img) target.drawImage(tinted(img, l.color, size), 0, 0, size, size);
+        if (img) target.drawImage(tinted(img, l.color, size), 0, l.dy * size / SIZE, size, size);
       }
       if (l.line) {
         const img = await loadImg(l.line);
         if (img) {
           target.globalAlpha = l.lineOpacity;
-          target.drawImage(img, 0, 0, size, size);
+          target.drawImage(img, 0, l.dy * size / SIZE, size, size);
           target.globalAlpha = 1;
         }
       }
@@ -245,39 +245,9 @@
     }
   }
 
-  function buildStats() {
-    const box = $('stats');
-    box.innerHTML = '';
-    for (const [key, label] of STATS) {
-      const row = document.createElement('div');
-      row.className = 'stat';
-      const name = document.createElement('div');
-      name.className = 'lbl';
-      name.textContent = label + ':';
-      const bar = document.createElement('div');
-      bar.className = 'bar';
-      bar.setAttribute('role', 'group');
-      bar.setAttribute('aria-label', label);
-      for (let i = 1; i <= STAT_MAX; i++) {
-        const cell = document.createElement('button');
-        cell.className = 'cell';
-        cell.setAttribute('aria-label', `${label} ${i} of ${STAT_MAX}`);
-        cell.setAttribute('aria-pressed', i <= state.stats[key]);
-        cell.addEventListener('click', () => {
-          const v = state.stats[key] === i ? i - 1 : i; // tap the last filled cell to lower it
-          commit(s => { s.stats = { ...s.stats, [key]: v }; });
-        });
-        bar.appendChild(cell);
-      }
-      row.append(name, bar);
-      box.appendChild(row);
-    }
-  }
-
   function refresh() {
     for (const t of $('tabs').children) t.setAttribute('aria-selected', t.dataset.cat === current);
     $('optLabel').textContent = catById[current].label + ':';
-    buildStats();
     buildOptions();
     buildSwatches();
     $('undo').disabled = history.length === 0;
@@ -304,18 +274,17 @@
           color: c.palette ? pick(c.palette) : null,
         };
       }
-      s.stats = Object.fromEntries(STATS.map(([k]) => [k, 1 + Math.floor(Math.random() * STAT_MAX)]));
     });
   }
 
   // ---------------- saving ----------------
   const charName = () => $('name').value.trim();
 
-  // The saved picture is a little character card: name, portrait and stats.
+  // The saved picture is a little character card: name and portrait.
   async function finalImage() {
     await render(); // make sure the on-screen canvas is up to date
     try { await document.fonts.load(`700 80px ${FONT}`); } catch (e) { /* falls back */ }
-    const W = 1000, H = 1380;
+    const W = 1000, H = 1120;
     const out = document.createElement('canvas');
     out.width = W; out.height = H;
     const o = out.getContext('2d');
@@ -341,22 +310,6 @@
     o.drawImage(canvas, px, py, ps, ps);
     o.lineWidth = 10; o.strokeRect(px, py, ps, ps);
 
-    let y = py + ps + 60;
-    o.textAlign = 'left';
-    o.font = `700 46px ${FONT}, "Comic Sans MS", cursive`;
-    for (const [key, label] of STATS) {
-      o.fillStyle = INK;
-      o.fillText(label.toUpperCase() + ':', px, y + 36);
-      const bx = 400, bw = W - 90 - bx, bh = 46, cw = bw / STAT_MAX;
-      for (let i = 0; i < STAT_MAX; i++) {
-        o.fillStyle = i < state.stats[key] ? '#5d5a55' : '#fffdf6';
-        o.fillRect(bx + i * cw, y, cw, bh);
-      }
-      o.lineWidth = 4;
-      for (let i = 1; i < STAT_MAX; i++) { o.beginPath(); o.moveTo(bx + i * cw, y); o.lineTo(bx + i * cw, y + bh); o.stroke(); }
-      o.lineWidth = 6; o.strokeRect(bx, y, bw, bh);
-      y += 80;
-    }
     return out;
   }
 
