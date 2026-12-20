@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    // Link without a trailing slash -> add it, so relative files load from this folder.
+    if (/\/character_maker_reel$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Private tool: keep it out of search engines. It is not linked from the site. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>character maker · reel</title>
+  <meta name="claude:search" content="A private tool for making daily mood reels for Instagram: pick a mood character (furious, freezing, crying, side-eye, sleepy, in love, shocked, confident, awkward, broke), a bold background colour and a relatable caption, preview the animated 9:16 reel with hand-drawn effects like steam, snow, tears, hearts and zzz, then export it as a video with an optional sound and copy the post caption and hashtags.">
+  <link rel="icon" href="assets/characters/shocked.thumb.webp">
+  <link rel="preload" href="fonts/gaegu-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="title">character maker · reel</h1>
+  <p class="sub">pick a mood, hit random, export, post. one reel a day.</p>
+
+  <main class="app">
+    <section class="stage">
+      <div class="frame"><canvas id="reel" width="1080" height="1920" aria-label="reel preview"></canvas></div>
+      <div class="bar">
+        <button id="play" class="btn">▶ replay</button>
+        <button id="random" class="btn">🎲 random</button>
+        <button id="today" class="btn">📅 today's pick</button>
+      </div>
+      <div class="bar">
+        <button id="export" class="btn big">⬇ export video</button>
+        <button id="png" class="btn">⬇ png</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <video id="result" class="result" controls playsinline hidden></video>
+      <a id="download" class="btn big" hidden>⬇ save the video</a>
+    </section>
+
+    <section class="panel">
+      <h2 class="lbl">mood</h2>
+      <div id="moods" class="moods"></div>
+
+      <h2 class="lbl">caption</h2>
+      <textarea id="caption" rows="2" maxlength="140" spellcheck="true"></textarea>
+      <div class="row">
+        <button id="newcap" class="btn small">↻ new caption</button>
+        <label class="inline"><input id="upper" type="checkbox" checked> capitals</label>
+      </div>
+
+      <h2 class="lbl">ending line</h2>
+      <input id="ending" type="text" maxlength="60" placeholder="leave empty for none">
+
+      <h2 class="lbl">background</h2>
+      <div id="bgs" class="swatches"></div>
+
+      <h2 class="lbl">length</h2>
+      <div id="lengths" class="row"></div>
+
+      <h2 class="lbl">sound <span class="hint">(optional)</span></h2>
+      <p class="note">trending sounds can't be added here. export silent, then pick the sound in the instagram app. or add your own audio file:</p>
+      <div class="row">
+        <label class="btn small file">🎵 choose audio<input id="audio" type="file" accept="audio/*"></label>
+        <label class="inline">start at <input id="audioStart" type="number" min="0" step="0.5" value="0"> s</label>
+      </div>
+      <p id="audioName" class="note"></p>
+
+      <h2 class="lbl">post caption</h2>
+      <textarea id="post" rows="4"></textarea>
+      <div class="row"><button id="copy" class="btn small">📋 copy</button></div>
+
+      <h2 class="lbl">+ add character</h2>
+      <p class="note">upload a white-background picture from gemini. the white is cut out here and the character is saved in this browser.</p>
+      <div class="row">
+        <select id="addMood"></select>
+        <label class="btn small file">🖼 choose picture<input id="addFile" type="file" accept="image/*"></label>
+      </div>
+      <p id="addStatus" class="note"></p>
+    </section>
+  </main>
+
+  <script src="moods.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
