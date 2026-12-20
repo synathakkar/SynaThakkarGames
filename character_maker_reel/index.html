@@ -28,6 +28,11 @@
         <button id="today" class="btn">📅 today's pick</button>
       </div>
       <div class="bar">
+        <button id="points" class="btn small">📍 fix face points</button>
+        <button id="pointsReset" class="btn small" hidden>↺ reset points</button>
+        <label class="inline"><input id="grid" type="checkbox"> grid preview</label>
+      </div>
+      <div class="bar">
         <button id="export" class="btn big">⬇ export video</button>
         <button id="png" class="btn">⬇ png</button>
       </div>
@@ -42,10 +47,23 @@
 
       <h2 class="lbl">caption</h2>
       <textarea id="caption" rows="2" maxlength="140" spellcheck="true"></textarea>
+      <p class="note">put *stars* around the key word, it gets marked at the beat.</p>
       <div class="row">
         <button id="newcap" class="btn small">↻ new caption</button>
         <label class="inline"><input id="upper" type="checkbox" checked> capitals</label>
+        <label class="inline"><input id="wobble" type="checkbox" checked> wobbly letters</label>
       </div>
+
+      <h2 class="lbl">key word mark</h2>
+      <div id="marks" class="row"></div>
+      <div id="markColors" class="swatches small"></div>
+
+      <h2 class="lbl">timing</h2>
+      <div id="modes" class="row"></div>
+      <div id="beatRow" class="row">
+        <label class="inline">character lands at <input id="beat" type="number" min="0.3" max="8" step="0.1" value="1.6"> s</label>
+      </div>
+      <p class="note">set this to the beat drop of the sound you'll use, so the reaction lands on the beat.</p>
 
       <h2 class="lbl">ending line</h2>
       <input id="ending" type="text" maxlength="60" placeholder="leave empty for none">
@@ -67,6 +85,10 @@
       <h2 class="lbl">post caption</h2>
       <textarea id="post" rows="4"></textarea>
       <div class="row"><button id="copy" class="btn small">📋 copy</button></div>
+
+      <h2 class="lbl">your doodles</h2>
+      <p class="note">draw any of these with your brush on white paper or a white canvas, upload it, and it replaces the built-in one in every reel. saved in this browser.</p>
+      <div id="doodles" class="doodles"></div>
 
       <h2 class="lbl">+ add character</h2>
       <p class="note">upload a white-background picture from gemini. the white is cut out here and the character is saved in this browser.</p>
