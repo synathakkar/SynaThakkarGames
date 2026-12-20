@@ -158,3 +158,10 @@ textarea, input[type=text], input[type=number], select {
 .btn.tiny { font-size: .95rem; padding: 2px 8px; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); border-radius: 10px; }
 [hidden] { display: none !important; }
 .swatches.small .swatch.auto { width: auto; }
+
+#moods .chip { font-size: 1.1rem; }
+.extras { margin-top: 14px; border-top: 3px dashed var(--ink); padding-top: 6px; }
+.extras summary { cursor: pointer; list-style: none; }
+.extras summary::before { content: '▸ '; }
+.extras[open] summary::before { content: '▾ '; }
+.inline input[type=number] { width: 5em !important; }

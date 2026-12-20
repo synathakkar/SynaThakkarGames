@@ -1,193 +1,152 @@
 // Moods for the reel maker.
-//   label / emoji  - shown on the mood buttons
-//   bgs            - bold background colours that suit the mood
-//   mark           - how the key word in the caption is marked by default
-//                    (underline, circle, highlight, arrow or none)
-//   captions       - on-screen text. Wrap the key word in *stars*: that word
-//                    gets the underline / circle / highlight / arrow.
-//   post / tags    - the Instagram description
+//   face      - the expression at the beat, made from character-maker parts
+//               (eyes / mouth / face), or the reel's extra faces in assets/faces
+//               (eyes: side, squeeze, big, meh · mouth: grit, wail, gasp)
+//   wear      - parts the mood swaps in (e.g. a beanie when freezing)
+//   doodles   - which doodle set plays when "doodles" is switched on
+//   bgs       - background colours that suit the mood
+//   captions  - "setup / *punch*": the setup shows first, the punch lands with
+//               the expression. *stars* make words big. No "/" = all at once.
 
 const MOODS = {
   furious: {
-    label: 'furious', emoji: '😤', mark: 'underline',
-    bgs: ['#e8742f', '#c0392b', '#8a2a35', '#e56f9c'],
-    captions: [
-      'when someone says "*calm down*" while you are calm-ish',
-      'me reading the group chat after i left for *5 minutes*',
-      'when the wifi drops right as you hit *send*',
-      'when they eat the snack you were *saving*',
-      'when someone replies "*k*" to your whole paragraph',
-      'when my plans get *cancelled* by someone else\'s plans',
-    ],
-    post: 'deep breaths… or not 😤',
-    tags: ['#angry', '#relatable', '#moodoftheday', '#illustration', '#doodle'],
+    label: 'furious', emoji: '😤', doodles: 'steam',
+    face: { eyes: 'angry', mouth: 'grit', face: 'blush' },
+    bgs: ['#e8452c', '#5c1414', '#f28c28', '#ff8fc3'],
+    captions: ['who ate / *my leftovers*', 'the wifi dropped / *mid send*', 'they said / *calm down*',
+               'they replied / *"k"*', 'plans cancelled / *again*', 'someone took / *my parking spot*'],
+    post: 'deep breaths… or not 😤', tags: ['#angry', '#relatable', '#moodoftheday', '#illustration', '#doodle'],
   },
   freezing: {
-    label: 'freezing', emoji: '🥶', mark: 'highlight',
-    bgs: ['#7fb6e0', '#2a3d73', '#d6a93a', '#3f8f4a'],
-    captions: [
-      'me stepping out of a warm shower in *december*',
-      'when the office ac is set to *antarctica*',
-      'leaving my *blanket* to get water at 2am',
-      'when you said "i won\'t need a *jacket*"',
-      'my feet the moment they touch the *floor* in winter',
-      'me pretending i\'m *not cold* so i look cool',
-    ],
-    post: 'someone pass the blanket 🥶',
-    tags: ['#winter', '#cold', '#relatable', '#illustration', '#moodoftheday'],
+    label: 'freezing', emoji: '🥶', doodles: 'snow',
+    face: { eyes: 'worried', mouth: 'wavy' }, wear: { hat: 'beanie', shirt: 'turtleneck' },
+    bgs: ['#6fb2ec', '#0a8f4f', '#1f2d4f', '#b7a2f7'],
+    captions: ['leaving the blanket / *at 2am*', 'the office ac / *is a crime*', 'i said i won\'t need / *a jacket*',
+               'my feet / *touching the floor*', 'stepping out / *of the shower*', 'not cold / *(lying)*'],
+    post: 'someone pass the blanket 🥶', tags: ['#winter', '#cold', '#relatable', '#illustration', '#moodoftheday'],
   },
   crying: {
-    label: 'crying', emoji: '😭', mark: 'underline',
-    bgs: ['#8a2a35', '#2a3d73', '#7a4fb0', '#7b7a2e'],
-    captions: [
-      'when the movie *dog* is in danger for 0.5 seconds',
-      'me after saying "*i\'m fine*" one too many times',
-      'when your favourite *song* comes on at the wrong moment',
-      'when someone is *nice* to me on a bad day',
-      'me watching my *weekend* end',
-      'when the baby animal finally finds its *mum*',
-    ],
-    post: 'it\'s okay to let it out 😭💧',
-    tags: ['#crying', '#feelings', '#relatable', '#illustration', '#softcore'],
+    label: 'crying', emoji: '😭', doodles: 'tears',
+    face: { eyes: 'squeeze', mouth: 'wail', face: 'tears' },
+    bgs: ['#ff8fc3', '#1f2d4f', '#5c1414', '#b7a2f7'],
+    captions: ['the dog / *in the movie*', 'someone was nice to me / *today*', 'my weekend / *is over*',
+               'i\'m fine / *(i\'m not)*', 'that song / *came on*', 'they found / *their mum*'],
+    post: 'it\'s okay to let it out 😭💧', tags: ['#crying', '#feelings', '#relatable', '#illustration', '#softcore'],
   },
   'side-eye': {
-    label: 'side-eye', emoji: '😒', mark: 'arrow',
-    bgs: ['#7b7a2e', '#d6a93a', '#3f8f4a', '#e8742f'],
-    captions: [
-      'when they say "*no offence* but…"',
-      'me hearing someone take *credit* for my idea',
-      'when someone says they don\'t like *sweets*',
-      'when they call 10 minutes late "*on time*"',
-      'my face when the "*quick call*" hits an hour',
-      'when someone *chews loudly* next to me',
-    ],
-    post: 'i saw that 👀',
-    tags: ['#sideeye', '#relatable', '#moodoftheday', '#illustration', '#doodle'],
+    label: 'side-eye', emoji: '😒', doodles: 'sideeye',
+    face: { eyes: 'side', mouth: 'flat' }, wear: { item: 'bubbletea' },
+    bgs: ['#6fb2ec', '#4b5410', '#ffb52e', '#f28c28'],
+    captions: ['no offence but / *…*', 'a quick call / *(1 hour)*', 'you don\'t like / *dessert?*',
+               'on time / *(20 mins late)*', 'took credit / *for my idea*', 'chewing / *that loud?*'],
+    post: 'i saw that 👀', tags: ['#sideeye', '#relatable', '#moodoftheday', '#illustration', '#doodle'],
   },
   sleepy: {
-    label: 'sleepy', emoji: '😴', mark: 'underline',
-    bgs: ['#c0392b', '#7a4fb0', '#2a3d73', '#e56f9c'],
-    captions: [
-      'me at 3pm even after *3 coffees*',
-      'when you finally get comfy and the *alarm* rings',
-      '*monday* morning loading…',
-      '"just *5 more minutes*" — me, 40 minutes ago',
-      'when the meeting could have been an *email*',
-      'me pretending to *listen* at 8am',
-    ],
-    post: 'running on coffee and vibes ☕😴',
-    tags: ['#sleepy', '#mondaymood', '#coffee', '#relatable', '#illustration'],
+    label: 'sleepy', emoji: '😴', doodles: 'zzz',
+    face: { eyes: 'sleepy', mouth: 'oh' }, wear: { item: 'mug' },
+    bgs: ['#b7a2f7', '#1f2d4f', '#e8452c', '#3b2a60'],
+    captions: ['3 coffees later / *still no*', '5 more minutes / *(40 minutes)*', 'monday / *again*',
+               'this meeting / *could be an email*', 'awake / *technically*', 'me at 3pm / *every day*'],
+    post: 'running on coffee and vibes ☕😴', tags: ['#sleepy', '#mondaymood', '#coffee', '#relatable', '#illustration'],
   },
   'in-love': {
-    label: 'in love', emoji: '😍', mark: 'circle',
-    bgs: ['#e56f9c', '#2a3d73', '#c0392b', '#7a4fb0'],
-    captions: [
-      'when they remember your *coffee order*',
-      'me looking at fresh bakery *bread*',
-      'when your crush texts back in *2 minutes*',
-      'when the food arrives and it looks like the *photo*',
-      'me seeing a *dog* on the street',
-      'when someone shares their *fries* without asking',
-    ],
-    post: 'heart eyes only 😍💗',
-    tags: ['#inlove', '#cute', '#relatable', '#illustration', '#softvibes'],
+    label: 'in love', emoji: '😍', doodles: 'hearts',
+    face: { eyes: 'hearts', mouth: 'smile', face: 'blush' },
+    bgs: ['#ff8fc3', '#1f2d4f', '#e8452c', '#b7a2f7'],
+    captions: ['they remembered / *my order*', 'fresh bread / *exists*', 'a dog / *on my walk*',
+               'they texted back / *in 2 minutes*', 'sharing fries / *without asking*', 'the food looks / *like the photo*'],
+    post: 'heart eyes only 😍💗', tags: ['#inlove', '#cute', '#relatable', '#illustration', '#softvibes'],
   },
   shocked: {
-    label: 'shocked', emoji: '😱', mark: 'circle',
-    bgs: ['#7fb6e0', '#d6a93a', '#e8742f', '#3f8f4a'],
-    captions: [
-      'when you see your *screen time* report',
-      'me realising it\'s already *december*',
-      'when the teacher says "*open book* test"',
-      'when they reply "*we need to talk*"',
-      'me seeing the *price* of a small coffee',
-      'when your *front camera* opens by accident',
-    ],
-    post: 'NO WAY 😱',
-    tags: ['#shocked', '#omg', '#relatable', '#illustration', '#moodoftheday'],
+    label: 'shocked', emoji: '😱', doodles: 'shock',
+    face: { eyes: 'big', mouth: 'gasp' },
+    bgs: ['#6fb2ec', '#ffb52e', '#f28c28', '#0a8f4f'],
+    captions: ['my screen time / *8 hours*', 'it\'s already / *december*', 'we need / *to talk*',
+               'the price / *of one coffee*', 'front camera / *opened*', 'open book / *test*'],
+    post: 'NO WAY 😱', tags: ['#shocked', '#omg', '#relatable', '#illustration', '#moodoftheday'],
   },
   confident: {
-    label: 'confident', emoji: '😎', mark: 'highlight',
-    bgs: ['#7a4fb0', '#e8742f', '#3f8f4a', '#e56f9c'],
-    captions: [
-      'me after drinking *water* once today',
-      'when the outfit works on the *first try*',
-      'me after sending an email with *no typos*',
-      'when the selfie needs *zero retakes*',
-      'me after one good *hair day*',
-      'when you parallel park in *one go*',
-    ],
-    post: 'main character energy ✨😎',
-    tags: ['#confidence', '#selflove', '#relatable', '#illustration', '#vibes'],
+    label: 'confident', emoji: '😎', doodles: 'sparkle',
+    face: { eyes: 'shades', mouth: 'smirk' },
+    bgs: ['#b7a2f7', '#f28c28', '#0a8f4f', '#ff8fc3'],
+    captions: ['drank water / *once*', 'outfit worked / *first try*', 'email sent / *zero typos*',
+               'parked / *in one go*', 'good hair / *day*', 'selfie / *no retakes*'],
+    post: 'main character energy ✨😎', tags: ['#confidence', '#selflove', '#relatable', '#illustration', '#vibes'],
   },
   awkward: {
-    label: 'awkward', emoji: '😬', mark: 'circle',
-    bgs: ['#e8742f', '#7fb6e0', '#d6a93a', '#7b7a2e'],
-    captions: [
-      'when you *wave back* at someone who wasn\'t waving at you',
-      'me saying "*you too*" when the waiter says enjoy your meal',
-      'when you both walk the *same way* trying to pass',
-      'when you *laugh* at a joke you didn\'t hear',
-      'me when someone sings *happy birthday* to me',
-      'when you *push* the door that says pull',
-    ],
-    post: 'pretend you didn\'t see that 😬',
-    tags: ['#awkward', '#cringe', '#relatable', '#illustration', '#doodle'],
+    label: 'awkward', emoji: '😬', doodles: 'sweat',
+    face: { eyes: 'dots', mouth: 'grin', face: 'sweat' },
+    bgs: ['#f28c28', '#6fb2ec', '#ffb52e', '#4b5410'],
+    captions: ['waved back / *at no one*', 'waiter: enjoy / *"you too"*', 'pushed the door / *it said pull*',
+               'laughed at a joke / *didn\'t hear it*', 'happy birthday song / *what do i do*', 'walked the same way / *again*'],
+    post: 'pretend you didn\'t see that 😬', tags: ['#awkward', '#cringe', '#relatable', '#illustration', '#doodle'],
   },
   broke: {
-    label: 'broke', emoji: '💸', mark: 'circle',
-    bgs: ['#3f8f4a', '#7b7a2e', '#c0392b', '#d6a93a'],
-    captions: [
-      'me checking my *bank account* after the holidays',
-      'when "just a coffee" turns into a *whole basket*',
-      'me reading the *receipt* like it\'s a horror story',
-      'when payday is *12 days* away',
-      'when you said "*treat yourself*" one too many times',
-      'me adding things to cart with *zero money*',
-    ],
-    post: 'my wallet is in its villain era 💸',
-    tags: ['#broke', '#shopping', '#relatable', '#illustration', '#moneytalks'],
+    label: 'broke', emoji: '💸', doodles: 'coins',
+    face: { eyes: 'worried', mouth: 'wavy', face: 'sweat' },
+    bgs: ['#0a8f4f', '#4b5410', '#e8452c', '#ffb52e'],
+    captions: ['checked my bank / *mistake*', 'just a coffee / *$43*', 'payday is / *12 days away*',
+               'treat yourself / *(again)*', 'read the receipt / *scary*', 'cart full / *wallet empty*'],
+    post: 'my wallet is in its villain era 💸', tags: ['#broke', '#shopping', '#relatable', '#illustration', '#moneytalks'],
+  },
+  happy: {
+    label: 'happy', emoji: '😄', doodles: 'sparkle',
+    face: { eyes: 'happy', mouth: 'laugh', face: 'blush' },
+    bgs: ['#ffb52e', '#ff8fc3', '#6fb2ec', '#0a8f4f'],
+    captions: ['plans cancelled / *(the good kind)*', 'found money / *in my jacket*', 'friday / *finally*',
+               'the sun / *came out*', 'free / *samples*', 'my song / *on shuffle*'],
+    post: 'little wins 😄', tags: ['#happy', '#goodvibes', '#relatable', '#illustration', '#smallwins'],
+  },
+  anxious: {
+    label: 'anxious', emoji: '😰', doodles: 'sweat',
+    face: { eyes: 'worried', mouth: 'wavy', face: 'sweat' },
+    bgs: ['#b7a2f7', '#6fb2ec', '#4b5410', '#1f2d4f'],
+    captions: ['they\'re typing / *…*', 'an unknown / *number*', 'replying / *to one email*',
+               'did i lock / *the door?*', 'read / *at 9:41*', 'ordering / *on the phone*'],
+    post: 'overthinking, as usual 😰', tags: ['#anxious', '#overthinking', '#relatable', '#illustration', '#mentalhealth'],
+  },
+  unimpressed: {
+    label: 'unimpressed', emoji: '😑', doodles: 'dots',
+    face: { eyes: 'meh', mouth: 'flat' },
+    bgs: ['#4b5410', '#f28c28', '#6fb2ec', '#5c1414'],
+    captions: ['a 10 minute / *intro*', 'small talk / *again*', 'the sequel / *was fine*',
+               'reply all / *why*', 'another / *update*', '"it\'s not that far" / *(it is)*'],
+    post: 'cool. anyway 😑', tags: ['#unimpressed', '#mood', '#relatable', '#illustration', '#doodle'],
+  },
+  drained: {
+    label: 'drained', emoji: '🫠', doodles: 'dots',
+    face: { eyes: 'meh', mouth: 'frown' },
+    bgs: ['#3b2a60', '#1f2d4f', '#4b5410', '#b7a2f7'],
+    captions: ['socialised / *for 2 hours*', 'sunday / *night*', 'one more / *call*',
+               'rest day / *(did chores)*', 'inbox / *999+*', 'end of / *the week*'],
+    post: 'battery at 1% 🫠', tags: ['#tired', '#drained', '#relatable', '#illustration', '#introvert'],
+  },
+  proud: {
+    label: 'proud', emoji: '😌', doodles: 'sparkle',
+    face: { eyes: 'happy', mouth: 'smirk', face: 'blush' },
+    bgs: ['#0a8f4f', '#ffb52e', '#f28c28', '#b7a2f7'],
+    captions: ['made my bed / *before noon*', 'cooked / *a real meal*', 'said no / *nicely*',
+               'finished / *the book*', 'drank / *2 litres*', 'didn\'t check / *my phone*'],
+    post: 'proud of me tbh 😌', tags: ['#proud', '#selfcare', '#relatable', '#illustration', '#smallwins'],
+  },
+  peaceful: {
+    label: 'peaceful', emoji: '🍵', doodles: 'none',
+    face: { eyes: 'sleepy', mouth: 'smile' },
+    bgs: ['#6fb2ec', '#b7a2f7', '#0a8f4f', '#f6e7c9'],
+    captions: ['rain / *window seat*', 'phone / *on silent*', 'clean sheets / *day*',
+               'tea / *and nothing else*', 'no plans / *this weekend*', 'sunday / *morning*'],
+    post: 'this is the vibe 🍵', tags: ['#peaceful', '#slowliving', '#cozy', '#illustration', '#calm'],
   },
 };
 
-// Bundled characters. `points` are face positions in the picture's own pixels
-// (the pictures are 1400 wide): eyes (left/right as you look at them), mouth,
-// top of the head, the two sides of the head, and the main hand. Doodles are
-// placed from these, so tears come from the eyes, steam from the sides, etc.
-const CHARACTERS = [
-  { id: 'furious', mood: 'furious', src: 'assets/characters/furious.webp',
-    points: { eyeL: [571, 436], eyeR: [798, 436], mouth: [702, 595], top: [700, 60], sideL: [400, 420], sideR: [1000, 420], hand: [512, 833] } },
-  { id: 'freezing', mood: 'freezing', src: 'assets/characters/freezing.webp',
-    points: { eyeL: [605, 448], eyeR: [781, 448], mouth: [690, 571], top: [690, 60], sideL: [410, 450], sideR: [993, 450], hand: [857, 952] } },
-  { id: 'crying', mood: 'crying', src: 'assets/characters/crying.webp',
-    points: { eyeL: [571, 393], eyeR: [805, 393], mouth: [714, 607], top: [714, 45], sideL: [405, 470], sideR: [1012, 470], hand: [333, 643] } },
-  { id: 'side-eye', mood: 'side-eye', src: 'assets/characters/side-eye.webp',
-    points: { eyeL: [605, 476], eyeR: [814, 476], mouth: [702, 631], top: [714, 45], sideL: [471, 480], sideR: [964, 480], hand: [679, 952] } },
-  { id: 'sleepy', mood: 'sleepy', src: 'assets/characters/sleepy.webp',
-    points: { eyeL: [614, 505], eyeR: [786, 505], mouth: [702, 638], top: [690, 60], sideL: [476, 500], sideR: [917, 500], hand: [714, 860] } },
-  { id: 'in-love', mood: 'in-love', src: 'assets/characters/in-love.webp',
-    points: { eyeL: [583, 357], eyeR: [767, 320], mouth: [690, 464], top: [690, 60], sideL: [464, 420], sideR: [905, 420], hand: [643, 631] } },
-  { id: 'shocked', mood: 'shocked', src: 'assets/characters/shocked.webp',
-    points: { eyeL: [571, 524], eyeR: [802, 524], mouth: [702, 714], top: [702, 190], sideL: [417, 540], sideR: [1000, 540], hand: [452, 690] } },
-  { id: 'confident', mood: 'confident', src: 'assets/characters/confident.webp',
-    points: { eyeL: [583, 452], eyeR: [807, 452], mouth: [714, 583], top: [714, 60], sideL: [464, 480], sideR: [940, 480], hand: [421, 667] } },
-  { id: 'awkward', mood: 'awkward', src: 'assets/characters/awkward.webp',
-    points: { eyeL: [614, 362], eyeR: [805, 362], mouth: [698, 500], top: [698, 60], sideL: [452, 390], sideR: [940, 390], hand: [631, 905] } },
-  { id: 'broke', mood: 'broke', src: 'assets/characters/broke.webp',
-    points: { eyeL: [607, 417], eyeR: [779, 417], mouth: [698, 543], top: [690, 95], sideL: [429, 460], sideR: [976, 460], hand: [690, 833] } },
-];
+// Background swatches (flat, rich colours like the reference page).
+const ALL_BGS = ['#f28c28', '#e8452c', '#5c1414', '#ff8fc3', '#b7a2f7', '#3b2a60',
+                 '#1f2d4f', '#6fb2ec', '#0a8f4f', '#4b5410', '#ffb52e', '#f6e7c9'];
 
-// Every background colour, for the swatch row.
-const ALL_BGS = ['#e8742f', '#c0392b', '#8a2a35', '#e56f9c', '#7a4fb0', '#2a3d73',
-                 '#7fb6e0', '#3f8f4a', '#7b7a2e', '#d6a93a', '#f2ead8', '#222222'];
-
-// Colours for the marked key word (underline, circle, highlight, arrow).
-const MARK_COLORS = ['auto', '#ffd84a', '#ff8fb1', '#8fd3ff', '#9bd67c', '#fffaf0', '#1d1d1f', '#d62d20'];
-
-// Doodles you can replace with your own drawings (in "your doodles").
+// Doodles you can replace with your own drawings (extras → your doodles).
 const DOODLES = [
   ['steam', 'steam puff'], ['anger', 'anger mark'], ['tear', 'tear'], ['sweat', 'sweat drop'],
   ['heart', 'heart'], ['sparkle', 'sparkle'], ['z', 'Z'], ['snowflake', 'snowflake'],
   ['shiver', 'shiver lines'], ['bang', '!'], ['shock', 'shock lines'], ['dots', '…'],
-  ['glance', 'glance lines'], ['mugsteam', 'drink steam'], ['coin', 'coin'], ['bill', 'flying money'],
+  ['glance', 'glance lines'], ['mugsteam', 'drink steam'], ['coin', 'coin'],
 ];

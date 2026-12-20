@@ -10,8 +10,8 @@
   <!-- Private tool: keep it out of search engines. It is not linked from the site. -->
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>character maker · reel</title>
-  <meta name="claude:search" content="A private tool for making daily mood reels for Instagram: pick a mood character (furious, freezing, crying, side-eye, sleepy, in love, shocked, confident, awkward, broke), a bold background colour and a relatable caption, preview the animated 9:16 reel with hand-drawn effects like steam, snow, tears, hearts and zzz, then export it as a video with an optional sound and copy the post caption and hashtags.">
-  <link rel="icon" href="assets/characters/shocked.thumb.webp">
+  <meta name="claude:search" content="A private tool for making minimal daily mood reels for Instagram: a randomly made doodle character from the character maker on a flat colour, a short handwritten setup line, then the punchline lands with the character's expression changing (furious, freezing, crying, side-eye, sleepy, in love, shocked, confident, awkward, broke, happy, anxious, unimpressed, drained, proud, peaceful). Export as a 9:16 video with optional sound and copy the post caption.">
+  <link rel="icon" href="../character-maker/assets/sprites/head/round-line.png">
   <link rel="preload" href="fonts/gaegu-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -25,11 +25,10 @@
       <div class="bar">
         <button id="play" class="btn">▶ replay</button>
         <button id="random" class="btn">🎲 random</button>
-        <button id="today" class="btn">📅 today's pick</button>
+        <button id="today" class="btn">📅 today</button>
       </div>
       <div class="bar">
-        <button id="points" class="btn small">📍 fix face points</button>
-        <button id="pointsReset" class="btn small" hidden>↺ reset points</button>
+        <button id="newlook" class="btn small">👤 new character</button>
         <label class="inline"><input id="grid" type="checkbox"> grid preview</label>
       </div>
       <div class="bar">
@@ -43,35 +42,23 @@
 
     <section class="panel">
       <h2 class="lbl">mood</h2>
-      <div id="moods" class="moods"></div>
+      <div id="moods" class="row"></div>
 
       <h2 class="lbl">caption</h2>
-      <textarea id="caption" rows="2" maxlength="140" spellcheck="true"></textarea>
-      <p class="note">put *stars* around the key word, it gets marked at the beat.</p>
-      <div class="row">
-        <button id="newcap" class="btn small">↻ new caption</button>
-        <label class="inline"><input id="upper" type="checkbox" checked> capitals</label>
-        <label class="inline"><input id="wobble" type="checkbox" checked> wobbly letters</label>
-      </div>
+      <textarea id="caption" rows="2" maxlength="120" spellcheck="true"></textarea>
+      <p class="note">"setup / *punch*": the setup shows first, the punch lands with the face. *stars* make words big.</p>
+      <div class="row"><button id="newcap" class="btn small">↻ new caption</button></div>
 
-      <h2 class="lbl">key word mark</h2>
-      <div id="marks" class="row"></div>
-      <div id="markColors" class="swatches small"></div>
+      <h2 class="lbl">background</h2>
+      <div id="bgs" class="swatches"></div>
+      <p class="note">the outfit is tinted to match, like the reference page.</p>
 
       <h2 class="lbl">timing</h2>
       <div id="modes" class="row"></div>
       <div id="beatRow" class="row">
-        <label class="inline">character lands at <input id="beat" type="number" min="0.3" max="8" step="0.1" value="1.6"> s</label>
+        <label class="inline">punch lands at <input id="beat" type="number" min="0.5" max="8" step="0.1" value="1.6"> s</label>
       </div>
-      <p class="note">set this to the beat drop of the sound you'll use, so the reaction lands on the beat.</p>
-
-      <h2 class="lbl">ending line</h2>
-      <input id="ending" type="text" maxlength="60" placeholder="leave empty for none">
-
-      <h2 class="lbl">background</h2>
-      <div id="bgs" class="swatches"></div>
-
-      <h2 class="lbl">length</h2>
+      <p class="note">set it to the beat drop of the sound you'll use.</p>
       <div id="lengths" class="row"></div>
 
       <h2 class="lbl">sound <span class="hint">(optional)</span></h2>
@@ -86,20 +73,17 @@
       <textarea id="post" rows="4"></textarea>
       <div class="row"><button id="copy" class="btn small">📋 copy</button></div>
 
-      <h2 class="lbl">your doodles</h2>
-      <p class="note">draw any of these with your brush on white paper or a white canvas, upload it, and it replaces the built-in one in every reel. saved in this browser.</p>
-      <div id="doodles" class="doodles"></div>
-
-      <h2 class="lbl">+ add character</h2>
-      <p class="note">upload a white-background picture from gemini. the white is cut out here and the character is saved in this browser.</p>
-      <div class="row">
-        <select id="addMood"></select>
-        <label class="btn small file">🖼 choose picture<input id="addFile" type="file" accept="image/*"></label>
-      </div>
-      <p id="addStatus" class="note"></p>
+      <details class="extras">
+        <summary class="lbl">extras</summary>
+        <label class="inline"><input id="doodlesOn" type="checkbox"> doodles (steam, tears, hearts…)</label>
+        <p class="note">off keeps it minimal. draw any doodle with your brush on white and upload it to replace the built-in one.</p>
+        <div id="doodles" class="doodles"></div>
+      </details>
     </section>
   </main>
 
+  <script src="../character-maker/parts.js"></script>
+  <script src="faces.js"></script>
   <script src="moods.js"></script>
   <script src="app.js"></script>
 </body>
