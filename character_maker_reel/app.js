@@ -5,8 +5,8 @@
 // the preview and the exported video are identical.
 //
 // The character is built from the character maker's own sprites
-// (../character-maker/parts.js), so when those sprites are replaced with your
-// drawings, the reels change with them.
+// (its own copy, in characters/), so changing the character maker leaves the
+// reels as they are. Replace the sprites there to change the reels.
 
 (() => {
   'use strict';
@@ -15,7 +15,7 @@
   const INK = '#1d1d1f', CREAM = '#fffaf0';
   const PARTS = window.CHARACTER_PARTS;
   const FACES = window.REEL_FACES || {};
-  const CM = '../character-maker/';
+  const CM = 'characters/';
   const SPR = PARTS.size;                             // sprite canvas size (1000)
   const catById = Object.fromEntries(PARTS.categories.map((c) => [c.id, c]));
   const zIndex = Object.fromEntries(PARTS.zOrder.map((z, i) => [z, i]));

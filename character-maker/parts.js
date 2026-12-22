@@ -25,12 +25,12 @@ window.CHARACTER_PARTS = {
    {
     "z": "body",
     "fill": "assets/sprites/base/body-1-fill.png",
-    "line": "assets/sprites/base/body-1-line.png"
+    "line": "assets/ink/base/body-1-line.png"
    },
    {
     "z": "neck",
     "fill": "assets/sprites/base/body-2-fill.png",
-    "line": "assets/sprites/base/body-2-line.png"
+    "line": "assets/ink/base/body-2-line.png"
    }
   ]
  },
@@ -39,19 +39,20 @@ window.CHARACTER_PARTS = {
    "id": "head",
    "label": "head",
    "palette": [
-    "#f6d0b1",
-    "#eab08c",
-    "#c98b62",
-    "#9a6240",
-    "#6b4029",
-    "#f29ac0",
-    "#8fb8e8",
-    "#9ed39a",
-    "#c7a6e8",
-    "#f2d06b",
-    "#ffffff"
+    "#fcd9bd",
+    "#f6bf98",
+    "#dd9d6c",
+    "#bb7a4e",
+    "#96603f",
+    "#744a35",
+    "#f7b3ab",
+    "#9cc9e3",
+    "#b5d08c",
+    "#c9b0e6",
+    "#f7d477",
+    "#fff6ea"
    ],
-   "defaultColor": "#f6d0b1",
+   "defaultColor": "#fcd9bd",
    "colorFrom": null,
    "allowNone": false,
    "lineOpacity": 1,
@@ -62,18 +63,19 @@ window.CHARACTER_PARTS = {
       {
        "z": "head",
        "fill": "assets/sprites/head/round-fill.png",
-       "line": "assets/sprites/head/round-line.png"
+       "line": "assets/ink/head/round-line.png"
       }
      ]
     },
     {
      "id": "oval",
+     "fitX": 0.88,
      "hatY": -11,
      "layers": [
       {
        "z": "head",
        "fill": "assets/sprites/head/oval-fill.png",
-       "line": "assets/sprites/head/oval-line.png"
+       "line": "assets/ink/head/oval-line.png"
       }
      ]
     },
@@ -84,17 +86,18 @@ window.CHARACTER_PARTS = {
       {
        "z": "head",
        "fill": "assets/sprites/head/square-fill.png",
-       "line": "assets/sprites/head/square-line.png"
+       "line": "assets/ink/head/square-line.png"
       }
      ]
     },
     {
      "id": "pear",
+     "fitX": 0.93,
      "layers": [
       {
        "z": "head",
        "fill": "assets/sprites/head/pear-fill.png",
-       "line": "assets/sprites/head/pear-line.png"
+       "line": "assets/ink/head/pear-line.png"
       }
      ]
     },
@@ -105,29 +108,31 @@ window.CHARACTER_PARTS = {
       {
        "z": "head",
        "fill": "assets/sprites/head/egg-fill.png",
-       "line": "assets/sprites/head/egg-line.png"
+       "line": "assets/ink/head/egg-line.png"
       }
      ]
     },
     {
      "id": "wide",
+     "fitX": 1.13,
      "hatY": 11,
      "layers": [
       {
        "z": "head",
        "fill": "assets/sprites/head/wide-fill.png",
-       "line": "assets/sprites/head/wide-line.png"
+       "line": "assets/ink/head/wide-line.png"
       }
      ]
     },
     {
      "id": "long",
+     "fitX": 0.86,
      "hatY": -26,
      "layers": [
       {
        "z": "head",
        "fill": "assets/sprites/head/long-fill.png",
-       "line": "assets/sprites/head/long-line.png"
+       "line": "assets/ink/head/long-line.png"
       }
      ]
     },
@@ -138,7 +143,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "head",
        "fill": "assets/sprites/head/heart-fill.png",
-       "line": "assets/sprites/head/heart-line.png"
+       "line": "assets/ink/head/heart-line.png"
       }
      ]
     },
@@ -148,18 +153,19 @@ window.CHARACTER_PARTS = {
       {
        "z": "head",
        "fill": "assets/sprites/head/diamond-fill.png",
-       "line": "assets/sprites/head/diamond-line.png"
+       "line": "assets/ink/head/diamond-line.png"
       }
      ]
     },
     {
      "id": "chubby",
+     "fitX": 1.02,
      "hatY": 6,
      "layers": [
       {
        "z": "head",
        "fill": "assets/sprites/head/chubby-fill.png",
-       "line": "assets/sprites/head/chubby-line.png"
+       "line": "assets/ink/head/chubby-line.png"
       }
      ]
     },
@@ -170,18 +176,19 @@ window.CHARACTER_PARTS = {
       {
        "z": "head",
        "fill": "assets/sprites/head/blob-fill.png",
-       "line": "assets/sprites/head/blob-line.png"
+       "line": "assets/ink/head/blob-line.png"
       }
      ]
     },
     {
      "id": "soft",
+     "fitX": 0.94,
      "hatY": 2,
      "layers": [
       {
        "z": "head",
        "fill": "assets/sprites/head/soft-fill.png",
-       "line": "assets/sprites/head/soft-line.png"
+       "line": "assets/ink/head/soft-line.png"
       }
      ]
     }
@@ -203,7 +210,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "ears",
        "fill": "assets/sprites/ears/round-fill.png",
-       "line": "assets/sprites/ears/round-line.png"
+       "line": "assets/ink/ears/round-line.png"
       }
      ]
     },
@@ -213,7 +220,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "ears",
        "fill": "assets/sprites/ears/elf-fill.png",
-       "line": "assets/sprites/ears/elf-line.png"
+       "line": "assets/ink/ears/elf-line.png"
       }
      ]
     },
@@ -224,7 +231,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "ears",
        "fill": "assets/sprites/ears/cat-fill.png",
-       "line": "assets/sprites/ears/cat-line.png"
+       "line": "assets/ink/ears/cat-line.png"
       }
      ]
     },
@@ -235,18 +242,19 @@ window.CHARACTER_PARTS = {
       {
        "z": "ears",
        "fill": "assets/sprites/ears/bear-fill.png",
-       "line": "assets/sprites/ears/bear-line.png"
+       "line": "assets/ink/ears/bear-line.png"
       }
      ]
     },
     {
      "id": "bunny",
+     "fit": { "sy": 0.86, "base": 250 },
      "top": true,
      "layers": [
       {
        "z": "ears",
        "fill": "assets/sprites/ears/bunny-fill.png",
-       "line": "assets/sprites/ears/bunny-line.png"
+       "line": "assets/ink/ears/bunny-line.png"
       }
      ]
     },
@@ -257,17 +265,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "ears",
        "fill": "assets/sprites/ears/mouse-fill.png",
-       "line": "assets/sprites/ears/mouse-line.png"
-      }
-     ]
-    },
-    {
-     "id": "dog",
-     "layers": [
-      {
-       "z": "ears",
-       "fill": "assets/sprites/ears/dog-fill.png",
-       "line": "assets/sprites/ears/dog-line.png"
+       "line": "assets/ink/ears/mouse-line.png"
       }
      ]
     },
@@ -278,7 +276,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "ears",
        "fill": "assets/sprites/ears/fox-fill.png",
-       "line": "assets/sprites/ears/fox-line.png"
+       "line": "assets/ink/ears/fox-line.png"
       }
      ]
     },
@@ -288,7 +286,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "ears",
        "fill": "assets/sprites/ears/pointy-fill.png",
-       "line": "assets/sprites/ears/pointy-line.png"
+       "line": "assets/ink/ears/pointy-line.png"
       }
      ]
     },
@@ -298,7 +296,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "ears",
-       "line": "assets/sprites/ears/horns-line.png"
+       "line": "assets/ink/ears/horns-line.png"
       }
      ]
     },
@@ -308,17 +306,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "ears",
-       "line": "assets/sprites/ears/antennae-line.png"
-      }
-     ]
-    },
-    {
-     "id": "fins",
-     "layers": [
-      {
-       "z": "ears",
-       "fill": "assets/sprites/ears/fins-fill.png",
-       "line": "assets/sprites/ears/fins-line.png"
+       "line": "assets/ink/ears/antennae-line.png"
       }
      ]
     }
@@ -329,14 +317,14 @@ window.CHARACTER_PARTS = {
    "id": "eyes",
    "label": "eyes",
    "palette": [
-    "#3a7bd5",
-    "#6b4029",
-    "#3c8f5a",
-    "#8c63c9",
-    "#c94f2e",
-    "#2b2b2b"
+    "#3b2a22",
+    "#5a3d2b",
+    "#6f7f4c",
+    "#4f6a86",
+    "#8a5a3c",
+    "#2b2420"
    ],
-   "defaultColor": "#3a7bd5",
+   "defaultColor": "#3b2a22",
    "colorFrom": null,
    "allowNone": true,
    "lineOpacity": 1,
@@ -346,7 +334,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "eyes",
-       "line": "assets/sprites/eyes/dots-line.png"
+       "line": "assets/ink/eyes/dots-line.png"
       }
      ]
     },
@@ -355,7 +343,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "eyes",
-       "line": "assets/sprites/eyes/sleepy-line.png"
+       "line": "assets/ink/eyes/sleepy-line.png"
       }
      ]
     },
@@ -364,21 +352,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "eyes",
-       "line": "assets/sprites/eyes/happy-line.png"
-      }
-     ]
-    },
-    {
-     "id": "wide",
-     "layers": [
-      {
-       "z": "eyes",
-       "line": "assets/sprites/eyes/wide-1-line.png"
-      },
-      {
-       "z": "eyes",
-       "fill": "assets/sprites/eyes/wide-2-fill.png",
-       "line": "assets/sprites/eyes/wide-2-line.png"
+       "line": "assets/ink/eyes/happy-line.png"
       }
      ]
     },
@@ -387,7 +361,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "eyes",
-       "line": "assets/sprites/eyes/lashes-line.png"
+       "line": "assets/ink/eyes/lashes-line.png"
       }
      ]
     },
@@ -396,16 +370,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "eyes",
-       "line": "assets/sprites/eyes/wink-line.png"
-      }
-     ]
-    },
-    {
-     "id": "shades",
-     "layers": [
-      {
-       "z": "eyes",
-       "line": "assets/sprites/eyes/shades-line.png"
+       "line": "assets/ink/eyes/wink-line.png"
       }
      ]
     },
@@ -414,7 +379,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "eyes",
-       "line": "assets/sprites/eyes/angry-line.png"
+       "line": "assets/ink/eyes/angry-line.png"
       }
      ]
     },
@@ -423,16 +388,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "eyes",
-       "line": "assets/sprites/eyes/worried-line.png"
-      }
-     ]
-    },
-    {
-     "id": "hearts",
-     "layers": [
-      {
-       "z": "eyes",
-       "line": "assets/sprites/eyes/hearts-line.png"
+       "line": "assets/ink/eyes/worried-line.png"
       }
      ]
     },
@@ -441,16 +397,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "eyes",
-       "line": "assets/sprites/eyes/stars-line.png"
-      }
-     ]
-    },
-    {
-     "id": "sparkly",
-     "layers": [
-      {
-       "z": "eyes",
-       "line": "assets/sprites/eyes/sparkly-line.png"
+       "line": "assets/ink/eyes/stars-line.png"
       }
      ]
     },
@@ -459,7 +406,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "eyes",
-       "line": "assets/sprites/eyes/crosses-line.png"
+       "line": "assets/ink/eyes/crosses-line.png"
       }
      ]
     }
@@ -480,16 +427,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "nose",
-       "line": "assets/sprites/nose/hook-line.png"
-      }
-     ]
-    },
-    {
-     "id": "dots",
-     "layers": [
-      {
-       "z": "nose",
-       "line": "assets/sprites/nose/dots-line.png"
+       "line": "assets/ink/nose/hook-line.png"
       }
      ]
     },
@@ -498,7 +436,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "nose",
-       "line": "assets/sprites/nose/button-line.png"
+       "line": "assets/ink/nose/button-line.png"
       }
      ]
     },
@@ -507,7 +445,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "nose",
-       "line": "assets/sprites/nose/line-line.png"
+       "line": "assets/ink/nose/line-line.png"
       }
      ]
     },
@@ -516,25 +454,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "nose",
-       "line": "assets/sprites/nose/triangle-line.png"
-      }
-     ]
-    },
-    {
-     "id": "clown",
-     "layers": [
-      {
-       "z": "nose",
-       "line": "assets/sprites/nose/clown-line.png"
-      }
-     ]
-    },
-    {
-     "id": "snout",
-     "layers": [
-      {
-       "z": "nose",
-       "line": "assets/sprites/nose/snout-line.png"
+       "line": "assets/ink/nose/triangle-line.png"
       }
      ]
     },
@@ -543,34 +463,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "nose",
-       "line": "assets/sprites/nose/pointy-line.png"
-      }
-     ]
-    },
-    {
-     "id": "kitty",
-     "layers": [
-      {
-       "z": "nose",
-       "line": "assets/sprites/nose/kitty-line.png"
-      }
-     ]
-    },
-    {
-     "id": "dot",
-     "layers": [
-      {
-       "z": "nose",
-       "line": "assets/sprites/nose/dot-line.png"
-      }
-     ]
-    },
-    {
-     "id": "big",
-     "layers": [
-      {
-       "z": "nose",
-       "line": "assets/sprites/nose/big-line.png"
+       "line": "assets/ink/nose/pointy-line.png"
       }
      ]
     },
@@ -579,7 +472,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "nose",
-       "line": "assets/sprites/nose/wide-line.png"
+       "line": "assets/ink/nose/wide-line.png"
       }
      ]
     }
@@ -590,14 +483,14 @@ window.CHARACTER_PARTS = {
    "id": "mouth",
    "label": "mouth",
    "palette": [
-    "#e8566b",
-    "#d8443a",
-    "#f29bb2",
-    "#b0164f",
-    "#8b3a3a",
-    "#7a5ac8"
+    "#e04a3f",
+    "#f07a66",
+    "#f79f98",
+    "#b8323a",
+    "#a0503c",
+    "#a274c4"
    ],
-   "defaultColor": "#e8566b",
+   "defaultColor": "#e04a3f",
    "colorFrom": null,
    "allowNone": true,
    "lineOpacity": 1,
@@ -607,7 +500,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "mouth",
-       "line": "assets/sprites/mouth/smile-line.png"
+       "line": "assets/ink/mouth/smile-line.png"
       }
      ]
     },
@@ -616,7 +509,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "mouth",
-       "line": "assets/sprites/mouth/oh-line.png"
+       "line": "assets/ink/mouth/oh-line.png"
       }
      ]
     },
@@ -625,7 +518,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "mouth",
-       "line": "assets/sprites/mouth/flat-line.png"
+       "line": "assets/ink/mouth/flat-line.png"
       }
      ]
     },
@@ -634,7 +527,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "mouth",
-       "line": "assets/sprites/mouth/grin-line.png"
+       "line": "assets/ink/mouth/grin-line.png"
       }
      ]
     },
@@ -644,7 +537,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "mouth",
        "fill": "assets/sprites/mouth/lips-fill.png",
-       "line": "assets/sprites/mouth/lips-line.png"
+       "line": "assets/ink/mouth/lips-line.png"
       }
      ]
     },
@@ -653,7 +546,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "mouth",
-       "line": "assets/sprites/mouth/frown-line.png"
+       "line": "assets/ink/mouth/frown-line.png"
       }
      ]
     },
@@ -662,17 +555,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "mouth",
-       "line": "assets/sprites/mouth/cat-line.png"
-      }
-     ]
-    },
-    {
-     "id": "tongue",
-     "layers": [
-      {
-       "z": "mouth",
-       "fill": "assets/sprites/mouth/tongue-fill.png",
-       "line": "assets/sprites/mouth/tongue-line.png"
+       "line": "assets/ink/mouth/cat-line.png"
       }
      ]
     },
@@ -681,7 +564,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "mouth",
-       "line": "assets/sprites/mouth/smirk-line.png"
+       "line": "assets/ink/mouth/smirk-line.png"
       }
      ]
     },
@@ -690,16 +573,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "mouth",
-       "line": "assets/sprites/mouth/laugh-line.png"
-      }
-     ]
-    },
-    {
-     "id": "fangs",
-     "layers": [
-      {
-       "z": "mouth",
-       "line": "assets/sprites/mouth/fangs-line.png"
+       "line": "assets/ink/mouth/laugh-line.png"
       }
      ]
     },
@@ -708,7 +582,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "mouth",
-       "line": "assets/sprites/mouth/wavy-line.png"
+       "line": "assets/ink/mouth/wavy-line.png"
       }
      ]
     },
@@ -717,7 +591,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "mouth",
-       "line": "assets/sprites/mouth/kiss-line.png"
+       "line": "assets/ink/mouth/kiss-line.png"
       }
      ]
     }
@@ -728,19 +602,19 @@ window.CHARACTER_PARTS = {
    "id": "hair",
    "label": "hair",
    "palette": [
-    "#1d1d1f",
-    "#4a2e1d",
-    "#8a5a33",
-    "#e8a020",
-    "#f3d27a",
-    "#c94f2e",
-    "#e98bb5",
-    "#4f84e0",
-    "#6fbf7e",
-    "#8c63c9",
-    "#f5f2ea"
+    "#3a3034",
+    "#74492f",
+    "#a5683a",
+    "#e98b3a",
+    "#f6c653",
+    "#d8452f",
+    "#f59aa6",
+    "#5b86cc",
+    "#6fae6c",
+    "#9270c4",
+    "#fbeed8"
    ],
-   "defaultColor": "#e8a020",
+   "defaultColor": "#74492f",
    "colorFrom": null,
    "allowNone": true,
    "lineOpacity": 1,
@@ -751,12 +625,12 @@ window.CHARACTER_PARTS = {
       {
        "z": "hairBack",
        "fill": "assets/sprites/hair/bob-1-fill.png",
-       "line": "assets/sprites/hair/bob-1-line.png"
+       "line": "assets/ink/hair/bob-1-line.png"
       },
       {
        "z": "hairFront",
        "fill": "assets/sprites/hair/bob-2-fill.png",
-       "line": "assets/sprites/hair/bob-2-line.png"
+       "line": "assets/ink/hair/bob-2-line.png"
       }
      ]
     },
@@ -766,7 +640,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "hairFront",
        "fill": "assets/sprites/hair/short-fill.png",
-       "line": "assets/sprites/hair/short-line.png"
+       "line": "assets/ink/hair/short-line.png"
       }
      ]
     },
@@ -776,27 +650,28 @@ window.CHARACTER_PARTS = {
       {
        "z": "hairBack",
        "fill": "assets/sprites/hair/long-1-fill.png",
-       "line": "assets/sprites/hair/long-1-line.png"
+       "line": "assets/ink/hair/long-1-line.png"
       },
       {
        "z": "hairFront",
        "fill": "assets/sprites/hair/long-2-fill.png",
-       "line": "assets/sprites/hair/long-2-line.png"
+       "line": "assets/ink/hair/long-2-line.png"
       }
      ]
     },
     {
      "id": "bun",
+     "knot": "hairBack",
      "layers": [
       {
        "z": "hairBack",
        "fill": "assets/sprites/hair/bun-1-fill.png",
-       "line": "assets/sprites/hair/bun-1-line.png"
+       "line": "assets/ink/hair/bun-1-line.png"
       },
       {
        "z": "hairFront",
        "fill": "assets/sprites/hair/bun-2-fill.png",
-       "line": "assets/sprites/hair/bun-2-line.png"
+       "line": "assets/ink/hair/bun-2-line.png"
       }
      ]
     },
@@ -806,7 +681,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "hairFront",
        "fill": "assets/sprites/hair/spiky-fill.png",
-       "line": "assets/sprites/hair/spiky-line.png"
+       "line": "assets/ink/hair/spiky-line.png"
       }
      ]
     },
@@ -816,12 +691,12 @@ window.CHARACTER_PARTS = {
       {
        "z": "hairBack",
        "fill": "assets/sprites/hair/curly-1-fill.png",
-       "line": "assets/sprites/hair/curly-1-line.png"
+       "line": "assets/ink/hair/curly-1-line.png"
       },
       {
        "z": "hairFront",
        "fill": "assets/sprites/hair/curly-2-fill.png",
-       "line": "assets/sprites/hair/curly-2-line.png"
+       "line": "assets/ink/hair/curly-2-line.png"
       }
      ]
     },
@@ -831,47 +706,24 @@ window.CHARACTER_PARTS = {
       {
        "z": "hairBack",
        "fill": "assets/sprites/hair/pigtails-1-fill.png",
-       "line": "assets/sprites/hair/pigtails-1-line.png"
+       "line": "assets/ink/hair/pigtails-1-line.png"
       },
       {
        "z": "hairFront",
        "fill": "assets/sprites/hair/pigtails-2-fill.png",
-       "line": "assets/sprites/hair/pigtails-2-line.png"
-      }
-     ]
-    },
-    {
-     "id": "ponytail",
-     "layers": [
-      {
-       "z": "hairBack",
-       "fill": "assets/sprites/hair/ponytail-1-fill.png",
-       "line": "assets/sprites/hair/ponytail-1-line.png"
-      },
-      {
-       "z": "hairFront",
-       "fill": "assets/sprites/hair/ponytail-2-fill.png",
-       "line": "assets/sprites/hair/ponytail-2-line.png"
+       "line": "assets/ink/hair/pigtails-2-line.png"
       }
      ]
     },
     {
      "id": "mohawk",
+     "knot": "hairFront",
+     "partial": true,
      "layers": [
       {
        "z": "hairFront",
        "fill": "assets/sprites/hair/mohawk-fill.png",
-       "line": "assets/sprites/hair/mohawk-line.png"
-      }
-     ]
-    },
-    {
-     "id": "sidepart",
-     "layers": [
-      {
-       "z": "hairFront",
-       "fill": "assets/sprites/hair/sidepart-fill.png",
-       "line": "assets/sprites/hair/sidepart-line.png"
+       "line": "assets/ink/hair/mohawk-line.png"
       }
      ]
     },
@@ -881,12 +733,12 @@ window.CHARACTER_PARTS = {
       {
        "z": "hairBack",
        "fill": "assets/sprites/hair/braids-1-fill.png",
-       "line": "assets/sprites/hair/braids-1-line.png"
+       "line": "assets/ink/hair/braids-1-line.png"
       },
       {
        "z": "hairFront",
        "fill": "assets/sprites/hair/braids-2-fill.png",
-       "line": "assets/sprites/hair/braids-2-line.png"
+       "line": "assets/ink/hair/braids-2-line.png"
       }
      ]
     },
@@ -896,22 +748,37 @@ window.CHARACTER_PARTS = {
       {
        "z": "hairBack",
        "fill": "assets/sprites/hair/spacebuns-1-fill.png",
-       "line": "assets/sprites/hair/spacebuns-1-line.png"
+       "line": "assets/ink/hair/spacebuns-1-line.png"
       },
       {
        "z": "hairFront",
        "fill": "assets/sprites/hair/spacebuns-2-fill.png",
-       "line": "assets/sprites/hair/spacebuns-2-line.png"
+       "line": "assets/ink/hair/spacebuns-2-line.png"
       }
      ]
     },
     {
-     "id": "bowl",
+     "id": "curtain",
+     "layers": [
+      {
+       "z": "hairBack",
+       "fill": "assets/sprites/hair/curtain-1-fill.png",
+       "line": "assets/ink/hair/curtain-1-line.png"
+      },
+      {
+       "z": "hairFront",
+       "fill": "assets/sprites/hair/curtain-2-fill.png",
+       "line": "assets/ink/hair/curtain-2-line.png"
+      }
+     ]
+    },
+    {
+     "id": "curlyboy",
      "layers": [
       {
        "z": "hairFront",
-       "fill": "assets/sprites/hair/bowl-fill.png",
-       "line": "assets/sprites/hair/bowl-line.png"
+       "fill": "assets/sprites/hair/curly-boy-fill.png",
+       "line": "assets/ink/hair/curly-boy-line.png"
       }
      ]
     }
@@ -920,22 +787,22 @@ window.CHARACTER_PARTS = {
   },
   {
    "id": "shirt",
-   "label": "shirt",
+   "label": "clothes",
    "palette": [
-    "#1f3a5f",
-    "#2f6fc0",
-    "#e0622b",
-    "#d8443a",
-    "#3c8f5a",
-    "#f2c14e",
-    "#e98bb5",
-    "#7a5ac8",
-    "#f5f1e8",
-    "#2b2b2b",
-    "#8b5e3c",
-    "#6cc3c9"
+    "#3d5f9e",
+    "#7ba3ea",
+    "#f08a3c",
+    "#e24e35",
+    "#3f9a63",
+    "#f5c145",
+    "#f8a59b",
+    "#8462b8",
+    "#fff8ec",
+    "#45404a",
+    "#a9693d",
+    "#62b8a4"
    ],
-   "defaultColor": "#1f3a5f",
+   "defaultColor": "#62b8a4",
    "colorFrom": null,
    "allowNone": true,
    "lineOpacity": 1,
@@ -946,7 +813,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/tee-fill.png",
-       "line": "assets/sprites/shirt/tee-line.png"
+       "line": "assets/ink/shirt/tee-line.png"
       }
      ]
     },
@@ -956,7 +823,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/vneck-fill.png",
-       "line": "assets/sprites/shirt/vneck-line.png"
+       "line": "assets/ink/shirt/vneck-line.png"
       }
      ]
     },
@@ -966,12 +833,12 @@ window.CHARACTER_PARTS = {
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/collar-1-fill.png",
-       "line": "assets/sprites/shirt/collar-1-line.png"
+       "line": "assets/ink/shirt/collar-1-line.png"
       },
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/collar-2-fill.png",
-       "line": "assets/sprites/shirt/collar-2-line.png"
+       "line": "assets/ink/shirt/collar-2-line.png"
       }
      ]
     },
@@ -981,7 +848,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/hoodie-fill.png",
-       "line": "assets/sprites/shirt/hoodie-line.png"
+       "line": "assets/ink/shirt/hoodie-line.png"
       }
      ]
     },
@@ -991,22 +858,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/stripes-fill.png",
-       "line": "assets/sprites/shirt/stripes-line.png"
-      }
-     ]
-    },
-    {
-     "id": "cloak",
-     "layers": [
-      {
-       "z": "shirt",
-       "fill": "assets/sprites/shirt/cloak-1-fill.png",
-       "line": "assets/sprites/shirt/cloak-1-line.png"
-      },
-      {
-       "z": "shirt",
-       "fill": "assets/sprites/shirt/cloak-2-fill.png",
-       "line": "assets/sprites/shirt/cloak-2-line.png"
+       "line": "assets/ink/shirt/stripes-line.png"
       }
      ]
     },
@@ -1016,22 +868,12 @@ window.CHARACTER_PARTS = {
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/turtleneck-1-fill.png",
-       "line": "assets/sprites/shirt/turtleneck-1-line.png"
+       "line": "assets/ink/shirt/turtleneck-1-line.png"
       },
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/turtleneck-2-fill.png",
-       "line": "assets/sprites/shirt/turtleneck-2-line.png"
-      }
-     ]
-    },
-    {
-     "id": "tank",
-     "layers": [
-      {
-       "z": "shirt",
-       "fill": "assets/sprites/shirt/tank-fill.png",
-       "line": "assets/sprites/shirt/tank-line.png"
+       "line": "assets/ink/shirt/turtleneck-2-line.png"
       }
      ]
     },
@@ -1041,11 +883,11 @@ window.CHARACTER_PARTS = {
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/overalls-1-fill.png",
-       "line": "assets/sprites/shirt/overalls-1-line.png"
+       "line": "assets/ink/shirt/overalls-1-line.png"
       },
       {
        "z": "shirt",
-       "line": "assets/sprites/shirt/overalls-2-line.png"
+       "line": "assets/ink/shirt/overalls-2-line.png"
       }
      ]
     },
@@ -1055,7 +897,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/zigzag-fill.png",
-       "line": "assets/sprites/shirt/zigzag-line.png"
+       "line": "assets/ink/shirt/zigzag-line.png"
       }
      ]
     },
@@ -1065,7 +907,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/jacket-fill.png",
-       "line": "assets/sprites/shirt/jacket-line.png"
+       "line": "assets/ink/shirt/jacket-line.png"
       }
      ]
     },
@@ -1075,16 +917,16 @@ window.CHARACTER_PARTS = {
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/bowtie-1-fill.png",
-       "line": "assets/sprites/shirt/bowtie-1-line.png"
+       "line": "assets/ink/shirt/bowtie-1-line.png"
       },
       {
        "z": "shirt",
        "fill": "assets/sprites/shirt/bowtie-2-fill.png",
-       "line": "assets/sprites/shirt/bowtie-2-line.png"
+       "line": "assets/ink/shirt/bowtie-2-line.png"
       },
       {
        "z": "shirt",
-       "line": "assets/sprites/shirt/bowtie-3-line.png"
+       "line": "assets/ink/shirt/bowtie-3-line.png"
       }
      ]
     }
@@ -1095,14 +937,14 @@ window.CHARACTER_PARTS = {
    "id": "face",
    "label": "face",
    "palette": [
-    "#e8566b",
-    "#d8443a",
-    "#f29bb2",
-    "#b0164f",
-    "#8b3a3a",
-    "#7a5ac8"
+    "#e04a3f",
+    "#f07a66",
+    "#f79f98",
+    "#b8323a",
+    "#a0503c",
+    "#a274c4"
    ],
-   "defaultColor": "#e8566b",
+   "defaultColor": "#f79f98",
    "colorFrom": null,
    "allowNone": true,
    "lineOpacity": 1,
@@ -1117,20 +959,11 @@ window.CHARACTER_PARTS = {
      ]
     },
     {
-     "id": "freckles",
-     "layers": [
-      {
-       "z": "face",
-       "line": "assets/sprites/face/freckles-line.png"
-      }
-     ]
-    },
-    {
      "id": "glasses",
      "layers": [
       {
        "z": "face",
-       "line": "assets/sprites/face/glasses-line.png"
+       "line": "assets/ink/face/glasses-line.png"
       }
      ]
     },
@@ -1139,34 +972,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "face",
-       "line": "assets/sprites/face/squares-line.png"
-      }
-     ]
-    },
-    {
-     "id": "monocle",
-     "layers": [
-      {
-       "z": "face",
-       "line": "assets/sprites/face/monocle-line.png"
-      }
-     ]
-    },
-    {
-     "id": "patch",
-     "layers": [
-      {
-       "z": "face",
-       "line": "assets/sprites/face/patch-line.png"
-      }
-     ]
-    },
-    {
-     "id": "mole",
-     "layers": [
-      {
-       "z": "face",
-       "line": "assets/sprites/face/mole-line.png"
+       "line": "assets/ink/face/squares-line.png"
       }
      ]
     },
@@ -1175,16 +981,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "face",
-       "line": "assets/sprites/face/moustache-line.png"
-      }
-     ]
-    },
-    {
-     "id": "goatee",
-     "layers": [
-      {
-       "z": "face",
-       "line": "assets/sprites/face/goatee-line.png"
+       "line": "assets/ink/face/moustache-line.png"
       }
      ]
     },
@@ -1193,16 +990,7 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "face",
-       "line": "assets/sprites/face/bandaid-line.png"
-      }
-     ]
-    },
-    {
-     "id": "tears",
-     "layers": [
-      {
-       "z": "face",
-       "line": "assets/sprites/face/tears-line.png"
+       "line": "assets/ink/face/bandaid-line.png"
       }
      ]
     },
@@ -1211,104 +999,83 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "face",
-       "line": "assets/sprites/face/heart-line.png"
-      }
-     ]
-    },
-    {
-     "id": "sweat",
-     "layers": [
-      {
-       "z": "face",
-       "line": "assets/sprites/face/sweat-line.png"
+       "line": "assets/ink/face/heart-line.png"
       }
      ]
     }
    ],
-   "defaultOption": null
+   "defaultOption": "blush"
   },
   {
    "id": "hat",
    "label": "hat",
    "palette": [
-    "#1f3a5f",
-    "#2f6fc0",
-    "#e0622b",
-    "#d8443a",
-    "#3c8f5a",
-    "#f2c14e",
-    "#e98bb5",
-    "#7a5ac8",
-    "#f5f1e8",
-    "#2b2b2b",
-    "#8b5e3c",
-    "#6cc3c9"
+    "#3d5f9e",
+    "#7ba3ea",
+    "#f08a3c",
+    "#e24e35",
+    "#3f9a63",
+    "#f5c145",
+    "#f8a59b",
+    "#8462b8",
+    "#fff8ec",
+    "#45404a",
+    "#a9693d",
+    "#62b8a4"
    ],
-   "defaultColor": "#2f6fc0",
+   "defaultColor": "#e24e35",
    "colorFrom": null,
    "allowNone": true,
    "lineOpacity": 1,
    "options": [
     {
-     "id": "wizard",
-     "coversTop": true,
-     "layers": [
-      {
-       "z": "hat",
-       "fill": "assets/sprites/hat/wizard-1-fill.png",
-       "line": "assets/sprites/hat/wizard-1-line.png"
-      },
-      {
-       "z": "hat",
-       "fill": "assets/sprites/hat/wizard-2-fill.png",
-       "line": "assets/sprites/hat/wizard-2-line.png"
-      }
-     ]
-    },
-    {
      "id": "beanie",
+     "fit": { "dy": -22, "base": 380 },
      "coversTop": true,
      "layers": [
       {
        "z": "hat",
        "fill": "assets/sprites/hat/beanie-1-fill.png",
-       "line": "assets/sprites/hat/beanie-1-line.png"
+       "line": "assets/ink/hat/beanie-1-line.png"
       },
       {
        "z": "hat",
        "fill": "assets/sprites/hat/beanie-2-fill.png",
-       "line": "assets/sprites/hat/beanie-2-line.png"
+       "line": "assets/ink/hat/beanie-2-line.png"
       },
       {
        "z": "hat",
        "fill": "assets/sprites/hat/beanie-3-fill.png",
-       "line": "assets/sprites/hat/beanie-3-line.png"
+       "line": "assets/ink/hat/beanie-3-line.png"
       }
      ]
     },
     {
      "id": "cap",
+     "fit": { "sx": 1.1, "dy": -20, "base": 380 },
      "coversTop": true,
      "layers": [
       {
        "z": "hat",
        "fill": "assets/sprites/hat/cap-1-fill.png",
-       "line": "assets/sprites/hat/cap-1-line.png"
+       "line": "assets/ink/hat/cap-1-line.png"
       },
       {
        "z": "hat",
        "fill": "assets/sprites/hat/cap-2-fill.png",
-       "line": "assets/sprites/hat/cap-2-line.png"
+       "line": "assets/ink/hat/cap-2-line.png"
       }
      ]
     },
     {
      "id": "crown",
+     "coversTop": true,
+     "fit": { "sx": 1.1, "sy": 0.9, "dy": -14, "base": 328 },
      "layers": [
       {
        "z": "hat",
        "fill": "assets/sprites/hat/crown-fill.png",
-       "line": "assets/sprites/hat/crown-line.png"
+       "line": "assets/ink/hat/crown-line.png"
       }
      ]
     },
@@ -1318,26 +1085,28 @@ window.CHARACTER_PARTS = {
       {
        "z": "hat",
        "fill": "assets/sprites/hat/bow-1-fill.png",
-       "line": "assets/sprites/hat/bow-1-line.png"
+       "line": "assets/ink/hat/bow-1-line.png"
       },
       {
        "z": "hat",
        "fill": "assets/sprites/hat/bow-2-fill.png",
-       "line": "assets/sprites/hat/bow-2-line.png"
+       "line": "assets/ink/hat/bow-2-line.png"
       }
      ]
     },
     {
      "id": "party",
+     "tuck": true,
+     "fit": { "sx": 0.88, "sy": 0.86, "base": 276 },
      "layers": [
       {
        "z": "hat",
        "fill": "assets/sprites/hat/party-1-fill.png",
-       "line": "assets/sprites/hat/party-1-line.png"
+       "line": "assets/ink/hat/party-1-line.png"
       },
       {
        "z": "hat",
-       "line": "assets/sprites/hat/party-2-line.png"
+       "line": "assets/ink/hat/party-2-line.png"
       }
      ]
     },
@@ -1347,23 +1116,24 @@ window.CHARACTER_PARTS = {
       {
        "z": "hat",
        "fill": "assets/sprites/hat/flower-fill.png",
-       "line": "assets/sprites/hat/flower-line.png"
+       "line": "assets/ink/hat/flower-line.png"
       }
      ]
     },
     {
      "id": "tophat",
+     "fit": { "sy": 0.92, "dy": -14, "base": 345 },
      "coversTop": true,
      "layers": [
       {
        "z": "hat",
        "fill": "assets/sprites/hat/tophat-1-fill.png",
-       "line": "assets/sprites/hat/tophat-1-line.png"
+       "line": "assets/ink/hat/tophat-1-line.png"
       },
       {
        "z": "hat",
        "fill": "assets/sprites/hat/tophat-2-fill.png",
-       "line": "assets/sprites/hat/tophat-2-line.png"
+       "line": "assets/ink/hat/tophat-2-line.png"
       }
      ]
     },
@@ -1374,23 +1144,24 @@ window.CHARACTER_PARTS = {
       {
        "z": "hat",
        "fill": "assets/sprites/hat/beret-fill.png",
-       "line": "assets/sprites/hat/beret-line.png"
+       "line": "assets/ink/hat/beret-line.png"
       }
      ]
     },
     {
      "id": "chef",
+     "fit": { "sx": 1.3, "sy": 0.95, "dy": -4, "base": 340 },
      "coversTop": true,
      "layers": [
       {
        "z": "hat",
        "fill": "assets/sprites/hat/chef-1-fill.png",
-       "line": "assets/sprites/hat/chef-1-line.png"
+       "line": "assets/ink/hat/chef-1-line.png"
       },
       {
        "z": "hat",
        "fill": "assets/sprites/hat/chef-2-fill.png",
-       "line": "assets/sprites/hat/chef-2-line.png"
+       "line": "assets/ink/hat/chef-2-line.png"
       }
      ]
     },
@@ -1399,33 +1170,24 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "hat",
-       "line": "assets/sprites/hat/halo-line.png"
+       "line": "assets/ink/hat/halo-line.png"
       }
      ]
     },
     {
      "id": "bucket",
+     "fit": { "dy": -28, "base": 380 },
      "coversTop": true,
      "layers": [
       {
        "z": "hat",
        "fill": "assets/sprites/hat/bucket-1-fill.png",
-       "line": "assets/sprites/hat/bucket-1-line.png"
+       "line": "assets/ink/hat/bucket-1-line.png"
       },
       {
        "z": "hat",
        "fill": "assets/sprites/hat/bucket-2-fill.png",
-       "line": "assets/sprites/hat/bucket-2-line.png"
-      }
-     ]
-    },
-    {
-     "id": "headband",
-     "layers": [
-      {
-       "z": "hat",
-       "fill": "assets/sprites/hat/headband-fill.png",
-       "line": "assets/sprites/hat/headband-line.png"
+       "line": "assets/ink/hat/bucket-2-line.png"
       }
      ]
     }
@@ -1436,20 +1198,20 @@ window.CHARACTER_PARTS = {
    "id": "item",
    "label": "item",
    "palette": [
-    "#1f3a5f",
-    "#2f6fc0",
-    "#e0622b",
-    "#d8443a",
-    "#3c8f5a",
-    "#f2c14e",
-    "#e98bb5",
-    "#7a5ac8",
-    "#f5f1e8",
-    "#2b2b2b",
-    "#8b5e3c",
-    "#6cc3c9"
+    "#3d5f9e",
+    "#7ba3ea",
+    "#f08a3c",
+    "#e24e35",
+    "#3f9a63",
+    "#f5c145",
+    "#f8a59b",
+    "#8462b8",
+    "#fff8ec",
+    "#45404a",
+    "#a9693d",
+    "#62b8a4"
    ],
-   "defaultColor": "#f2c14e",
+   "defaultColor": "#f5c145",
    "colorFrom": null,
    "allowNone": true,
    "lineOpacity": 1,
@@ -1459,12 +1221,12 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "item",
-       "line": "assets/sprites/item/wand-1-line.png"
+       "line": "assets/ink/item/wand-1-line.png"
       },
       {
        "z": "item",
        "fill": "assets/sprites/item/wand-2-fill.png",
-       "line": "assets/sprites/item/wand-2-line.png"
+       "line": "assets/ink/item/wand-2-line.png"
       }
      ]
     },
@@ -1473,12 +1235,12 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "item",
-       "line": "assets/sprites/item/balloon-1-line.png"
+       "line": "assets/ink/item/balloon-1-line.png"
       },
       {
        "z": "item",
        "fill": "assets/sprites/item/balloon-2-fill.png",
-       "line": "assets/sprites/item/balloon-2-line.png"
+       "line": "assets/ink/item/balloon-2-line.png"
       }
      ]
     },
@@ -1487,12 +1249,12 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "item",
-       "line": "assets/sprites/item/flower-1-line.png"
+       "line": "assets/ink/item/flower-1-line.png"
       },
       {
        "z": "item",
        "fill": "assets/sprites/item/flower-2-fill.png",
-       "line": "assets/sprites/item/flower-2-line.png"
+       "line": "assets/ink/item/flower-2-line.png"
       }
      ]
     },
@@ -1501,16 +1263,16 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "item",
-       "line": "assets/sprites/item/mug-1-line.png"
+       "line": "assets/ink/item/mug-1-line.png"
       },
       {
        "z": "item",
        "fill": "assets/sprites/item/mug-2-fill.png",
-       "line": "assets/sprites/item/mug-2-line.png"
+       "line": "assets/ink/item/mug-2-line.png"
       },
       {
        "z": "item",
-       "line": "assets/sprites/item/mug-3-line.png"
+       "line": "assets/ink/item/mug-3-line.png"
       }
      ]
     },
@@ -1520,7 +1282,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "item",
        "fill": "assets/sprites/item/heart-fill.png",
-       "line": "assets/sprites/item/heart-line.png"
+       "line": "assets/ink/item/heart-line.png"
       }
      ]
     },
@@ -1530,7 +1292,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "item",
        "fill": "assets/sprites/item/sparkles-fill.png",
-       "line": "assets/sprites/item/sparkles-line.png"
+       "line": "assets/ink/item/sparkles-line.png"
       }
      ]
     },
@@ -1539,12 +1301,12 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "item",
-       "line": "assets/sprites/item/icecream-1-line.png"
+       "line": "assets/ink/item/icecream-1-line.png"
       },
       {
        "z": "item",
        "fill": "assets/sprites/item/icecream-2-fill.png",
-       "line": "assets/sprites/item/icecream-2-line.png"
+       "line": "assets/ink/item/icecream-2-line.png"
       }
      ]
     },
@@ -1553,12 +1315,12 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "item",
-       "line": "assets/sprites/item/lollipop-1-line.png"
+       "line": "assets/ink/item/lollipop-1-line.png"
       },
       {
        "z": "item",
        "fill": "assets/sprites/item/lollipop-2-fill.png",
-       "line": "assets/sprites/item/lollipop-2-line.png"
+       "line": "assets/ink/item/lollipop-2-line.png"
       }
      ]
     },
@@ -1568,7 +1330,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "item",
        "fill": "assets/sprites/item/controller-fill.png",
-       "line": "assets/sprites/item/controller-line.png"
+       "line": "assets/ink/item/controller-line.png"
       }
      ]
     },
@@ -1577,12 +1339,12 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "item",
-       "line": "assets/sprites/item/paintbrush-1-line.png"
+       "line": "assets/ink/item/paintbrush-1-line.png"
       },
       {
        "z": "item",
        "fill": "assets/sprites/item/paintbrush-2-fill.png",
-       "line": "assets/sprites/item/paintbrush-2-line.png"
+       "line": "assets/ink/item/paintbrush-2-line.png"
       }
      ]
     },
@@ -1591,12 +1353,12 @@ window.CHARACTER_PARTS = {
      "layers": [
       {
        "z": "item",
-       "line": "assets/sprites/item/bubbletea-1-line.png"
+       "line": "assets/ink/item/bubbletea-1-line.png"
       },
       {
        "z": "item",
        "fill": "assets/sprites/item/bubbletea-2-fill.png",
-       "line": "assets/sprites/item/bubbletea-2-line.png"
+       "line": "assets/ink/item/bubbletea-2-line.png"
       }
      ]
     },
@@ -1606,7 +1368,7 @@ window.CHARACTER_PARTS = {
       {
        "z": "item",
        "fill": "assets/sprites/item/book-fill.png",
-       "line": "assets/sprites/item/book-line.png"
+       "line": "assets/ink/item/book-line.png"
       }
      ]
     }
@@ -1615,20 +1377,20 @@ window.CHARACTER_PARTS = {
   },
   {
    "id": "scene",
-   "label": "scene",
+   "label": "backgrounds",
    "palette": [
-    "#e0622b",
-    "#f29ac0",
-    "#f2b134",
-    "#8fb8e8",
-    "#9ed39a",
-    "#c7a6e8",
-    "#1f3a5f",
-    "#2b2b2b",
-    "#6cc3c9",
-    "#f5f1e8"
+    "#fbe3b0",
+    "#fbd0c2",
+    "#fff6e4",
+    "#dcebc6",
+    "#cfe5f3",
+    "#e6d8f3",
+    "#fbc797",
+    "#bfe3d9",
+    "#3d5f9e",
+    "#45404a"
    ],
-   "defaultColor": "#e0622b",
+   "defaultColor": "#fbe3b0",
    "colorFrom": null,
    "allowNone": true,
    "lineOpacity": 0.35,
@@ -1639,26 +1401,6 @@ window.CHARACTER_PARTS = {
       {
        "z": "scene",
        "fill": "assets/sprites/scene/plain-fill.png"
-      }
-     ]
-    },
-    {
-     "id": "stars",
-     "layers": [
-      {
-       "z": "scene",
-       "fill": "assets/sprites/scene/stars-fill.png",
-       "line": "assets/sprites/scene/stars-line.png"
-      }
-     ]
-    },
-    {
-     "id": "moon",
-     "layers": [
-      {
-       "z": "scene",
-       "fill": "assets/sprites/scene/moon-fill.png",
-       "line": "assets/sprites/scene/moon-line.png"
       }
      ]
     },
@@ -1758,7 +1500,8 @@ window.CHARACTER_PARTS = {
       {
        "z": "scene",
        "fill": "assets/sprites/scene/clouds-fill.png",
-       "line": "assets/sprites/scene/clouds-line.png"
+       "art": "assets/ink/scene/clouds-puffs.png",
+       "line": "assets/ink/scene/clouds-line.png"
       }
      ]
     }

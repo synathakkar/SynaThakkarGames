@@ -3,9 +3,9 @@
 
   const P = window.CHARACTER_PARTS;
   const SIZE = P.size;
-  const PAPER = '#fbf6ea';
+  const PAPER = '#fbeadb'; // soft cream paper
   const FONT = 'Gaegu';
-  const INK = '#1d1d1f';
+  const INK = '#231c1e';
   const cats = P.categories;
   const catById = Object.fromEntries(cats.map(c => [c.id, c]));
   const zIndex = Object.fromEntries(P.zOrder.map((z, i) => [z, i]));
@@ -46,81 +46,232 @@
   const colorFor = c => (c.colorFrom ? state[c.colorFrom].color : state[c.id].color) || '#ffffff';
 
   // ---------------- images ----------------
-  const imgCache = new Map();
+  const imgCache = new Map(); // src -> promise
+  const ready = new Map();    // src -> loaded image, so drawing never has to wait halfway
   function loadImg(src) {
     if (!imgCache.has(src)) {
       imgCache.set(src, new Promise(res => {
-        const img = new Image();
-        img.onload = () => res(img);
-        img.onerror = () => { console.warn('Missing sprite:', src); res(null); };
-        img.src = src;
+        // a dropped connection shouldn't leave a hole in the picture: try a couple more times
+        const attempt = n => {
+          const img = new Image();
+          img.onload = () => { ready.set(src, img); res(img); };
+          img.onerror = () => {
+            if (n < 2) { setTimeout(attempt, 400 * (n + 1), n + 1); return; }
+            console.warn('Missing sprite:', src);
+            imgCache.delete(src);
+            res(null);
+          };
+          img.src = src;
+        };
+        attempt(0);
       }));
     }
     return imgCache.get(src);
   }
 
-  // Recolour a white "fill" sprite: multiply keeps any grey shading the artist drew.
+  // Work canvases are shared: drawing runs start to finish without pausing, so nothing overlaps.
+  const spare = new Map();
+  function scratch(name, size) {
+    const key = name + size;
+    if (!spare.has(key)) {
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      spare.set(key, c);
+    }
+    const c = spare.get(key), x = c.getContext('2d');
+    x.globalCompositeOperation = 'source-over';
+    x.globalAlpha = 1;
+    x.clearRect(0, 0, size, size);
+    return c;
+  }
+
+  // Recolour a white "fill" sprite. The most recent ones are kept, up to a fixed amount of memory.
+  const TINT_BUDGET = 16e6; // pixels
   const tintCache = new Map();
-  function tinted(img, color, size) {
-    const key = img.src + '|' + color + '|' + size;
+  let tintUsed = 0;
+  function tinted(img, l, size) {
+    const key = l.fill + '|' + l.z + '|' + l.color + '|' + size;
     let c = tintCache.get(key);
     if (c) { tintCache.delete(key); tintCache.set(key, c); return c; }
     c = document.createElement('canvas');
     c.width = c.height = size;
     const x = c.getContext('2d');
     x.drawImage(img, 0, 0, size, size);
-    x.globalCompositeOperation = 'multiply';
-    x.fillStyle = color;
-    x.fillRect(0, 0, size, size);
-    x.globalCompositeOperation = 'destination-in';
-    x.drawImage(img, 0, 0, size, size);
+    if (l.z === 'scene') {
+      x.globalCompositeOperation = 'multiply'; // backgrounds keep their own light and dark areas
+      x.fillStyle = l.color;
+      x.fillRect(0, 0, size, size);
+      x.globalCompositeOperation = 'destination-in';
+      x.drawImage(img, 0, 0, size, size);
+    } else {
+      x.globalCompositeOperation = 'source-in';
+      x.fillStyle = l.color;
+      x.fillRect(0, 0, size, size);
+    }
+    x.globalCompositeOperation = 'source-over';
+    Sketch.finish(x, { img, src: l.fill, z: l.z }, size, l.color, scratch('shade', size)); // shadow side, streaks, hair strands
     tintCache.set(key, c);
-    if (tintCache.size > 120) tintCache.delete(tintCache.keys().next().value);
+    tintUsed += size * size;
+    while (tintUsed > TINT_BUDGET && tintCache.size > 1) {
+      const [k, old] = tintCache.entries().next().value;
+      tintCache.delete(k);
+      tintUsed -= old.width * old.height;
+      old.width = old.height = 0; // hands the memory back straight away on phones
+    }
     return c;
   }
 
   // ---------------- composing ----------------
+  // A placement is { sx, sy, x, y }: scale the 1000px sprite, then move it.
+  const placeAt = (sx, sy, ax, ay, dx = 0, dy = 0) => ({ sx, sy, x: ax * (1 - sx) + dx, y: ay * (1 - sy) + dy });
+  const then = (p, q) => ({ sx: p.sx * q.sx, sy: p.sy * q.sy, x: p.x * q.sx + q.x, y: p.y * q.sy + q.y });
+  const HERE = { sx: 1, sy: 1, x: 0, y: 0 };
+  // Bigger head, smaller shoulders, shorter neck.
+  const HEAD_POSE = placeAt(1.15, 1.15, 500, 585, 0, 75);
+  const BODY_POSE = placeAt(0.9, 0.9, 500, 1000);
+  // Hair, ears and hats are drawn for the round head. head.fitX says how much wider or narrower
+  // this head is, head.hatY how much lower its top sits, so they can follow it.
+  // hat.fit = { sx, sy, base, dy }: resize a hat around its brim and nudge it up or down.
+  function poseFor(z, head, hat, ears) {
+    if (z === 'scene' || z === 'item') return HERE;
+    if (z === 'body' || z === 'neck' || z === 'shirt') return BODY_POSE;
+    const fx = (head && head.fitX) || 1, top = (head && head.hatY) || 0;
+    if (z === 'hairBack' || z === 'hairFront' || z === 'ears') {
+      const f = (z === 'ears' && ears && ears.fit) || {};
+      return then(placeAt(fx, f.sy || 1, 500, f.base || 400, 0, top), HEAD_POSE);
+    }
+    if (z === 'hat') {
+      const f = (hat && hat.fit) || {}, hx = 1 + (fx - 1) * 0.6;
+      return then(placeAt((f.sx || 1) * hx, f.sy || 1, 500, f.base || 300, 0, top + (f.dy || 0)), HEAD_POSE);
+    }
+    return HEAD_POSE;
+  }
+  function place(target, img, size, p, dy = 0) {
+    const k = size / SIZE;
+    target.imageSmoothingQuality = 'high';
+    target.drawImage(img, p.x * k, (p.y + dy) * k, size * p.sx, size * p.sy);
+  }
+
+  // Where a hat's brim ends or a hairstyle starts, column by column (see shapes.js). Used to tuck
+  // hair, ears and the top of the head under a hat, and the scalp under hair.
+  const SHAPES = window.CHARACTER_SHAPES;
+  function edgeOf(layers, side) {
+    const cols = new Map();
+    let pose = null;
+    for (const l of layers) {
+      const e = SHAPES.edges[l.fill];
+      if (!e) continue;
+      pose = l.pose;
+      e.y.forEach((y, i) => {
+        if (y === null) return;
+        const x = e.x + i * 4, was = cols.get(x);
+        cols.set(x, was === undefined ? y : side === 'top' ? Math.min(was, y) : Math.max(was, y));
+      });
+    }
+    if (!cols.size) return null;
+    return [...cols].sort((a, b) => a[0] - b[0]).map(([x, y]) => [(x * pose.sx + pose.x) / SIZE, (y * pose.sy + pose.y) / SIZE]);
+  }
+  // Rubs out everything above that edge. `inset` keeps the cut safely hidden behind the line.
+  function eraseAbove(x, pts, size, inset, wholeWidth) {
+    x.save();
+    x.globalCompositeOperation = 'destination-out';
+    x.beginPath();
+    const m = inset * size / SIZE, a = pts[0], b = pts[pts.length - 1];
+    const from = wholeWidth ? 0 : a[0] * size, to = wholeWidth ? size : b[0] * size;
+    x.moveTo(from, 0);
+    x.lineTo(from, a[1] * size + m);
+    for (const [px, py] of pts) x.lineTo(px * size, py * size + m);
+    x.lineTo(to, b[1] * size + m);
+    x.lineTo(to, 0);
+    x.closePath();
+    x.fill();
+    x.restore();
+  }
+
+  // Rosy cheeks on everyone, mixed from the skin colour so they suit every tone.
+  const CHEEKS = 'assets/sprites/face/blush-fill.png';
+
   // Returns the list of layers to draw, sorted bottom -> top.
   function layersFor(st, onlyCat) {
     const out = [];
     let order = 0;
-    const push = (layers, color, lineOpacity, dy) => layers.forEach(l => out.push({ ...l, color, lineOpacity, dy: dy || 0, order: order++ }));
-    if (!onlyCat) push(P.base.layers, st[P.base.colorFrom].color, 1);
+    const push = (layers, color, cat) => layers.forEach(l => out.push({ ...l, color, cat, pose: HERE, order: order++ }));
+    const skin = st[P.base.colorFrom].color;
+    if (!onlyCat) push(P.base.layers, skin);
+    if (!onlyCat && st.face.option !== 'blush') push([{ z: 'eyes', fill: CHEEKS }], Sketch.mix(skin, '#f2553d', 0.42));
     const hat = catById.hat && catById.hat.options.find(o => o.id === st.hat.option);
-    // Hats are drawn for the round head; taller or flatter heads move them up or down.
     const head = !onlyCat && catById.head && catById.head.options.find(o => o.id === st.head.option);
-    const hatY = (head && head.hatY) || 0;
     for (const c of cats) {
       if (onlyCat && c.id !== onlyCat) continue;
       const opt = c.options.find(o => o.id === st[c.id].option);
       if (!opt) continue;
       // A hat that covers the top of the head hides ears that sit up there.
       if (!onlyCat && opt.top && hat && hat.coversTop) continue;
-      const color = c.colorFrom ? st[c.colorFrom].color : st[c.id].color;
-      push(opt.layers, color || '#ffffff', c.lineOpacity, c.id === 'hat' ? hatY : 0);
+      let color = c.colorFrom ? st[c.colorFrom].color : st[c.id].color;
+      if (!onlyCat && opt.id === 'blush') color = Sketch.mix(skin, color, 0.55); // sits in the skin, not on top of it
+      // a party hat sits right where a bun or mohawk would be, so it takes its place
+      const layers = !onlyCat && hat && hat.tuck && opt.knot ? opt.layers.filter(l => l.z !== opt.knot) : opt.layers;
+      push(layers, color || '#ffffff', c.id);
+    }
+    if (!onlyCat) {
+      const ears = catById.ears.options.find(o => o.id === st.ears.option);
+      const headFill = head && head.layers.find(l => l.fill);
+      for (const l of out) {
+        l.pose = poseFor(l.z, head, hat, ears);
+        // cheeks move in on narrow faces so they don't spill off the edge
+        if (l.fill === CHEEKS && head && head.fitX < 1) l.pose = then(placeAt(head.fitX, 1, 500, 0), HEAD_POSE);
+        if (l.z === 'neck' && headFill) l.castBy = headFill.fill; // the chin throws a shadow on the neck
+      }
+      // coversTop hats hide everything above the brim
+      const hatLayers = hat && hat.coversTop ? out.filter(l => l.z === 'hat') : null;
+      const hair = catById.hair.options.find(o => o.id === st.hair.option);
+      const cap = hair && !hair.partial ? out.filter(l => l.z === 'hairFront') : null;
+      for (const l of out) {
+        if (hatLayers && ['ears', 'head', 'hairBack', 'hairFront'].includes(l.z)) l.underHat = hatLayers;
+        if (cap && l.z === 'head') l.underHair = cap; // no scalp poking out past the hair
+      }
     }
     return out.sort((a, b) => (zIndex[a.z] - zIndex[b.z]) || (a.order - b.order));
   }
 
   async function preload(layers) {
-    await Promise.all(layers.flatMap(l => [l.fill, l.line].filter(Boolean).map(loadImg)));
+    await Promise.all(layers.flatMap(l => [l.fill, l.art, l.line, l.castBy].filter(Boolean).map(loadImg)));
   }
 
-  async function draw(target, size, layers) {
-    await preload(layers);
+  // Background doodles: a deeper tone on light backgrounds, a lighter one on dark.
+  const doodle = c => (Sketch.lum(c) > 120 ? Sketch.deepen(c) : Sketch.mix(c, '#fbeadb', 0.35));
+
+  function chinShadow(target, size, l, neckImg) {
+    const headImg = ready.get(l.castBy);
+    if (!headImg) return;
+    const c = scratch('chin', size), x = c.getContext('2d');
+    place(x, neckImg, size, l.pose);
+    x.globalCompositeOperation = 'source-in';
+    place(x, headImg, size, HEAD_POSE, 35);
+    x.fillStyle = Sketch.shade(l.color, 0.42);
+    x.fillRect(0, 0, size, size);
+    target.drawImage(c, 0, 0);
+  }
+
+  function drawLayer(target, size, l) {
+    const fill = ready.get(l.fill), art = ready.get(l.art), line = ready.get(l.line);
+    if (fill) place(target, tinted(fill, l, size), size, l.pose);
+    if (fill && l.castBy) chinShadow(target, size, l, fill);
+    if (art) place(target, art, size, l.pose);
+    if (line) place(target, Sketch.line(line, size, l.line, l.z === 'scene' ? doodle(l.color) : null), size, l.pose);
+  }
+
+  // Needs preload(layers) first. Never waits, so two quick clicks can't mix their pictures.
+  function draw(target, size, layers) {
     for (const l of layers) {
-      if (l.fill) {
-        const img = await loadImg(l.fill);
-        if (img) target.drawImage(tinted(img, l.color, size), 0, l.dy * size / SIZE, size, size);
-      }
-      if (l.line) {
-        const img = await loadImg(l.line);
-        if (img) {
-          target.globalAlpha = l.lineOpacity;
-          target.drawImage(img, 0, l.dy * size / SIZE, size, size);
-          target.globalAlpha = 1;
-        }
-      }
+      if (!l.underHat && !l.underHair) { drawLayer(target, size, l); continue; }
+      const c = scratch('layer', size), x = c.getContext('2d');
+      drawLayer(x, size, l);
+      const hat = l.underHat && edgeOf(l.underHat, 'bottom');
+      if (hat) eraseAbove(x, hat, size, -2, true);
+      const hair = l.underHair && edgeOf(l.underHair, 'top');
+      if (hair) eraseAbove(x, hair, size, 2, false);
+      target.drawImage(c, 0, 0);
     }
   }
 
@@ -130,46 +281,40 @@
     const layers = layersFor(state);
     await preload(layers);
     if (token !== renderToken) return;
-    const off = document.createElement('canvas');
-    off.width = off.height = SIZE;
-    const o = off.getContext('2d');
+    const off = scratch('page', SIZE), o = off.getContext('2d');
     o.fillStyle = PAPER;
     o.fillRect(0, 0, SIZE, SIZE);
-    await draw(o, SIZE, layers);
-    if (token !== renderToken) return;
-    ctx.clearRect(0, 0, SIZE, SIZE);
+    draw(o, SIZE, layers);
     ctx.drawImage(off, 0, 0);
     $('loading').classList.add('done');
   }
 
   // ---------------- thumbnails ----------------
   const THUMB_WORK = 300;
-  function cropToContent(src, pad) {
-    const w = src.width;
-    const data = src.getContext('2d').getImageData(0, 0, w, w).data;
-    let x0 = w, y0 = w, x1 = -1, y1 = -1;
-    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) {
-      if (data[(y * w + x) * 4 + 3] > 20) {
-        if (x < x0) x0 = x; if (x > x1) x1 = x;
-        if (y < y0) y0 = y; if (y > y1) y1 = y;
-      }
-    }
-    if (x1 < 0) return [0, 0, w];
-    const side = Math.max(x1 - x0, y1 - y0) + pad * 2;
-    return [(x0 + x1) / 2 - side / 2, (y0 + y1) / 2 - side / 2, side];
+  function cropFor(cat, opt, pad) {
+    const b = SHAPES.boxes[cat + opt], k = THUMB_WORK / SIZE;
+    if (!b) return [0, 0, THUMB_WORK];
+    const side = Math.max(b[2] - b[0], b[3] - b[1]) * k + pad * 2;
+    return [(b[0] + b[2]) / 2 * k - side / 2, (b[1] + b[3]) / 2 * k - side / 2, side];
   }
 
-  let thumbToken = 0;
+  let thumbToken = 0, thumbsFor = '';
   async function renderThumbs() {
-    const token = ++thumbToken;
     const c = catById[current];
+    // Thumbnails only change with the part or its colour, so leave them alone otherwise.
+    const key = current + '|' + colorFor(c);
+    if (key === thumbsFor) return;
+    thumbsFor = key;
+    const token = ++thumbToken;
+    await preload(c.options.flatMap(o => o.layers));
+    if (token !== thumbToken) return;
     for (const btn of $('options').querySelectorAll('canvas[data-opt]')) {
       const st = { ...state, [c.id]: { ...state[c.id], option: btn.dataset.opt } };
-      const work = document.createElement('canvas');
-      work.width = work.height = THUMB_WORK;
-      await draw(work.getContext('2d'), THUMB_WORK, layersFor(st, c.id));
+      await new Promise(r => setTimeout(r)); // let clicks and scrolling through between thumbnails
       if (token !== thumbToken) return;
-      const [sx, sy, side] = c.id === 'scene' ? [0, 0, THUMB_WORK] : cropToContent(work, 10);
+      const work = scratch('thumb', THUMB_WORK);
+      draw(work.getContext('2d'), THUMB_WORK, layersFor(st, c.id));
+      const [sx, sy, side] = cropFor(c.id, btn.dataset.opt, 10);
       const t = btn.getContext('2d');
       t.clearRect(0, 0, btn.width, btn.height);
       t.drawImage(work, sx, sy, side, side, 0, 0, btn.width, btn.height);
@@ -231,10 +376,18 @@
     const box = $('swatches');
     box.innerHTML = '';
     const owner = c.colorFrom ? catById[c.colorFrom] : c;
-    const pal = owner.palette;
+    // Colour only tints fill layers. Hide the swatches when no option in this part can take
+    // colour (e.g. eyes), and grey them out when the chosen option has nothing to tint.
+    const takesColour = o => o && o.layers.some(l => l.fill);
+    const anyColour = c.options.some(takesColour);
+    const pal = anyColour ? owner.palette : null;
     box.classList.toggle('empty', !pal);
     document.querySelector('.swatch-lbl').hidden = !pal;
     if (!pal) return;
+    const sel = c.options.find(o => o.id === state[c.id].option) || c.options[0];
+    const off = !takesColour(sel);
+    box.classList.toggle('off', off);
+    box.title = off ? "This one can't be recoloured" : '';
     for (const col of pal) {
       const b = document.createElement('button');
       b.className = 'sw';
@@ -242,6 +395,7 @@
       b.setAttribute('role', 'option');
       b.setAttribute('aria-label', 'colour ' + col);
       b.setAttribute('aria-selected', state[owner.id].color === col);
+      b.disabled = off;
       b.addEventListener('click', () => {
         // Picking a colour while this part is "none" switches on its first option,
         // so the colour has something to show on (e.g. scene -> plain background).
@@ -276,6 +430,7 @@
 
   function refresh() {
     for (const t of $('tabs').children) t.setAttribute('aria-selected', t.dataset.cat === current);
+    showTab();
     $('optLabel').textContent = catById[current].label + ':';
     buildOptions();
     buildSwatches();
@@ -283,6 +438,21 @@
     $('undo').disabled = history.length === 0;
     render();
     renderThumbs();
+  }
+
+  // On phones the parts sit in one swipeable row: keep the chosen one in view, and fade the edge
+  // only while there is more to swipe to.
+  let shownTab = null;
+  function showTab() {
+    if (shownTab === current) return;
+    shownTab = current;
+    const row = $('tabs'), t = [...row.children].find(b => b.dataset.cat === current);
+    row.scrollLeft += t.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - t.offsetWidth) / 2;
+    tabEdge();
+  }
+  function tabEdge() {
+    const row = $('tabs');
+    row.classList.toggle('end', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4);
   }
 
   function step(dir) {
@@ -301,7 +471,8 @@
         const noneP = c.allowNone ? (NONE_CHANCE[c.id] ?? 0.3) : 0;
         s[c.id] = {
           option: Math.random() < noneP ? null : pick(c.options).id,
-          color: c.palette ? pick(c.palette) : null,
+          // mostly natural skin tones (the first six), with the odd blue or green friend
+          color: !c.palette ? null : pick(c.id === 'head' && Math.random() < 0.8 ? c.palette.slice(0, 6) : c.palette),
         };
       }
       s.zodiac = pick(ZODIAC).id;
@@ -344,8 +515,8 @@
     o.fillRect(0, 0, W, H);
     o.strokeStyle = INK;
     o.lineJoin = 'round';
-    o.lineWidth = 10; o.strokeRect(22, 22, W - 44, H - 44);
-    o.lineWidth = 4;  o.strokeRect(42, 42, W - 84, H - 84);
+    Sketch.rect(o, 22, 22, W - 44, H - 44, 8);
+    Sketch.rect(o, 42, 42, W - 84, H - 84, 3.5);
 
     o.fillStyle = INK;
     o.textAlign = 'center';
@@ -360,7 +531,7 @@
 
     const px = 90, py = 210, ps = 820;
     o.drawImage(canvas, px, py, ps, ps);
-    o.lineWidth = 10; o.strokeRect(px, py, ps, ps);
+    Sketch.rect(o, px, py, ps, ps, 8);
 
     let y = py + ps + 50;
     if (zodiac) {
@@ -382,7 +553,12 @@
         o.translate(x + tw / 2, y + h / 2);
         o.rotate(tilt);
         o.beginPath();
-        o.roundRect(-tw / 2, -h / 2, tw, h, h / 2);
+        if (o.roundRect) o.roundRect(-tw / 2, -h / 2, tw, h, h / 2);
+        else { // older iPhones and iPads
+          o.arc(tw / 2 - h / 2, 0, h / 2, -Math.PI / 2, Math.PI / 2);
+          o.arc(-tw / 2 + h / 2, 0, h / 2, Math.PI / 2, Math.PI * 1.5);
+          o.closePath();
+        }
         o.fillStyle = TAG_COLORS[n % TAG_COLORS.length];
         o.fill();
         o.lineWidth = 5; o.strokeStyle = INK; o.stroke();
@@ -411,7 +587,12 @@
     $('download').textContent = 'Download';
     $('modal').hidden = false;
     $('back').focus();
-    currentBlob = await new Promise(r => out.toBlob(r, 'image/png'));
+    try {
+      currentBlob = await new Promise(r => out.toBlob(r, 'image/png'));
+    } catch (e) { // opened straight from a folder: browsers only allow saving by hand there
+      $('download').textContent = 'Right-click to save';
+      return;
+    }
     const file = new File([currentBlob], fileName(), { type: 'image/png' });
     $('download').textContent = wantsShare(file) ? 'Save to Photos' : 'Download';
     $('download').disabled = false;
@@ -433,6 +614,8 @@
   }
 
   // ---------------- wire up ----------------
+  $('tabs').addEventListener('scroll', tabEdge, { passive: true });
+  addEventListener('resize', tabEdge);
   $('prev').addEventListener('click', () => step(-1));
   $('next').addEventListener('click', () => step(1));
   $('random').addEventListener('click', randomise);
