@@ -1,7 +1,7 @@
 // The postbox for the character maker's letters (a Vercel function).
-// GET  ?c=&t=&z=&not=     one approved letter, picked for how alike the two characters are
+// GET  ?c=&t=&z=&not=&own=   one approved letter, picked for how alike the two characters are. Somebody who has
+//      read them all (not) gets an earlier one again, but never one they wrote themselves (own).
 // POST {code,name,text,traits,sign}   a new letter: it waits until it has been checked
-// POST {report: id}                   takes a letter back out until it has been checked again
 // With "Authorization: Bearer <LETTERS_ADMIN_KEY>":
 // GET  ?review=1          the letters waiting, and the ones being delivered
 // POST {id, ok}           ok true = deliver it, ok false = delete it
@@ -76,25 +76,23 @@ module.exports = async (req, res) => {
         traits: String(q.t || '').split('.').map(i => TRAITS[i]).filter(Boolean),
         sign: SIGNS.includes(q.z) ? q.z : null,
       };
-      const seen = new Set(String(q.not || '').split(',').slice(0, 200));
-      const found = letters(await redis('HRANDFIELD', 'letters:out', 150, 'WITHVALUES')).filter(l => !seen.has(l.id));
-      found.sort((a, b) => alike(b, me) - alike(a, me));
-      if (!found.length) return send(200, { letter: null });
+      const ids = s => String(s || '').split(',').filter(Boolean).slice(-200);
+      const read = ids(q.not), own = new Set(ids(q.own));
+      const all = letters(await redis('HRANDFIELD', 'letters:out', 150, 'WITHVALUES')).filter(l => !own.has(l.id));
+      if (!all.length) return send(200, { letter: null });
+      let found = all.filter(l => !read.includes(l.id));
+      if (found.length) found.sort((a, b) => alike(b, me) - alike(a, me));
+      else { // nothing new: a random earlier one, but not the one they had last
+        const last = read[read.length - 1];
+        found = all.filter(l => l.id !== last);
+        if (!found.length) found = all;
+        found = [found[Math.floor(Math.random() * found.length)]];
+      }
       const { id, code, name, text, traits, sign } = found[0];
       return send(200, { letter: { id, code, name, text, traits, sign } });
     }
     if (req.method !== 'POST') return send(405, { error: 'method' });
     const b = typeof req.body === 'object' && req.body ? req.body : {};
-
-    if (b.report) {
-      if (await tooMany(req, 'report', 5, DAY)) return send(429, { error: 'slow' });
-      const id = String(b.report), json = await redis('HGET', 'letters:out', id);
-      if (json) {
-        await redis('HSET', 'letters:waiting', id, JSON.stringify({ ...JSON.parse(json), reported: true }));
-        await redis('HDEL', 'letters:out', id);
-      }
-      return send(200, { ok: true });
-    }
 
     if (b.id !== undefined) {
       if (await tooMany(req, 'review', 120, 3600)) return send(429, { error: 'slow' });
@@ -102,7 +100,7 @@ module.exports = async (req, res) => {
       const id = String(b.id);
       if (b.ok === true) {
         const json = await redis('HGET', 'letters:waiting', id);
-        if (json) await redis('HSET', 'letters:out', id, JSON.stringify({ ...JSON.parse(json), reported: undefined }));
+        if (json) await redis('HSET', 'letters:out', id, json);
       } else await redis('HDEL', 'letters:out', id);
       await redis('HDEL', 'letters:waiting', id);
       return send(200, { ok: true });

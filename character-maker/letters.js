@@ -36,7 +36,7 @@
 
   // ---------------- the postbox ----------------
   const memory = key => { try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; } };
-  const remember = (key, v) => { try { localStorage.setItem(key, JSON.stringify([...memory(key), v].slice(-60))); } catch (e) { /* private window */ } };
+  const remember = (key, v) => { try { localStorage.setItem(key, JSON.stringify([...memory(key).filter(x => x !== v), v].slice(-60))); } catch (e) { /* private window */ } };
   // One letter per character: it stays theirs to read again until they start a new character.
   const LETTER = 'my-letter';
   let mineNow = null;
@@ -57,7 +57,7 @@
   async function nextLetter() {
     if (SAMPLES) return SAMPLES[sampleAt++ % SAMPLES.length];
     const m = me(), traits = m.traits.map(t => Maker.traits.indexOf(t)).join('.');
-    return (await call({}, `?c=${m.code}&t=${traits}&z=${m.sign || ''}&not=${memory('letters').join(',')}`)).letter;
+    return (await call({}, `?c=${m.code}&t=${traits}&z=${m.sign || ''}&not=${memory('letters').join(',')}&own=${memory('my-sent').join(',')}`)).letter;
   }
 
   // ---------------- drawing the paper parts ----------------
@@ -216,8 +216,7 @@
       return note('the postbox is stuck', 'Your character is safe. Try again in a minute.', [['try again', openLetter, 'btn go'], ['back to drawing', close, 'plain']]);
     }
     if (!l) {
-      const been = memory('letters').length;
-      return note(been ? "you've read them all" : 'no letters yet', been ? 'New ones arrive all the time. While you wait, write one for somebody else.' : 'You got here first! Write the letter that somebody else will open.',
+      return note('no letters yet', 'You got here first! Write the letter that somebody else will open.',
         [['write a letter', write, 'btn go'], ['back to drawing', close, 'plain']]);
     }
     const mine = me();
@@ -233,8 +232,7 @@
       $('say').textContent = SAMPLES ? 'a sample letter' : inCommon(mine, l);
       $('under').innerHTML = `<div class="sr" id="words"></div>
         <button class="btn go" id="reply">write one for the next person</button>
-        <button class="btn" id="savel">keep it</button>
-        ${SAMPLES ? '' : '<button class="plain small" id="report">something wrong with this letter?</button>'}`;
+        <button class="btn" id="savel">keep it</button>`;
       $('words').textContent = `Letter from ${l.name || SOMEONE}: ${l.text}`;
       on('reply', write);
       on('savel', async e => {
@@ -246,11 +244,6 @@
         img.alt = 'Your letter';
         img.src = pic.toDataURL('image/jpeg', 0.93);
         box.querySelector('p').replaceWith(img);
-      });
-      if (!SAMPLES) on('report', async e => {
-        const b = e.currentTarget;
-        b.disabled = true;
-        try { await post({ report: l.id }); setMine(null); b.textContent = 'thank you. it has been taken out.'; } catch (err) { b.disabled = false; b.textContent = "that didn't work. try again?"; }
       });
     };
     if (!env) return read();
@@ -307,7 +300,7 @@
       b.textContent = 'sealing...';
       const l = { ...me(), text };
       try {
-        if (!SAMPLES) remember('letters', (await post(l)).id); // so you never get your own letter
+        if (!SAMPLES) remember('my-sent', (await post(l)).id); // so you never get your own letter
       } catch (err) {
         $('wrong').textContent = WRONG[err.message] || WRONG.closed;
         b.disabled = false;
@@ -387,16 +380,24 @@
       for (const l of all[tab].slice(0, 60)) {
         const row = document.createElement('article');
         row.innerHTML = `<canvas width="160" height="160"></canvas><div><b></b><p></p><div class="row">${tab === 'waiting' ? '<button class="btn go">deliver</button>' : ''}<button class="btn">delete</button></div></div>`;
-        row.querySelector('b').textContent = (l.reported ? 'REPORTED: ' : '') + (l.name || SOMEONE) + (l.traits.length ? ` (${l.traits.join(', ')})` : '');
+        row.querySelector('b').textContent = (l.name || SOMEONE) + (l.traits.length ? ` (${l.traits.join(', ')})` : '');
         row.querySelector('p').textContent = l.text;
         Maker.paint(row.querySelector('canvas'), unpack(l.code));
         const act = ok => async e => {
-          if (!ok && e.currentTarget.textContent !== 'really delete?') { e.currentTarget.textContent = 'really delete?'; return; }
+          const b = e.currentTarget;
+          if (!ok && !b.dataset.sure) { // the first tap only asks
+            b.dataset.sure = 1;
+            b.textContent = 'sure?';
+            b.classList.add('go');
+            if (bs.length > 1) bs[0].classList.remove('go');
+            setTimeout(() => { if (b.disabled) return; delete b.dataset.sure; b.textContent = 'delete'; b.classList.remove('go'); if (bs.length > 1) bs[0].classList.add('go'); }, 4000);
+            return;
+          }
           row.querySelectorAll('button').forEach(b => { b.disabled = true; });
           try {
             await post({ id: l.id, ok }, key);
             all[tab] = all[tab].filter(x => x !== l);
-            if (ok) all.out.unshift({ ...l, reported: undefined });
+            if (ok) all.out.unshift(l);
             draw();
           } catch (err) { row.querySelectorAll('button').forEach(b => { b.disabled = false; }); }
         };
