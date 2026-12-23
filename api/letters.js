@@ -4,6 +4,7 @@
 // POST {code,name,text,traits,sign}   a new letter: it waits until it has been checked
 // With "Authorization: Bearer <LETTERS_ADMIN_KEY>":
 // GET  ?review=1          the letters waiting, and the ones being delivered
+// POST {code,name,text,traits,sign}   the owner's own letter: delivered straight away
 // POST {id, ok}           ok true = deliver it, ok false = delete it
 //
 // Needs a Redis store connected to the project (Upstash, from Vercel's Storage tab) and
@@ -108,12 +109,18 @@ module.exports = async (req, res) => {
 
     const text = clean(b.text, 400).replace(/\n{3,}/g, '\n\n'), name = clean(b.name, 20).replace(/\n/g, ' ');
     if (!CODE.test(b.code) || text.length < 20) return send(400, { error: 'short' });
-    if (CONTACT.test(text) || CONTACT.test(name)) return send(400, { error: 'contact' });
-    if (await tooMany(req, 'write', 20, DAY)) return send(429, { error: 'slow' });
-    if (await redis('HLEN', 'letters:waiting') >= 2000) return send(503, { error: 'full' });
+    const owner = !!req.headers.authorization;
+    if (owner) {
+      if (await tooMany(req, 'review', 120, 3600)) return send(429, { error: 'slow' });
+      if (!isAdmin(req)) return send(401, { error: 'key' });
+    } else {
+      if (CONTACT.test(text) || CONTACT.test(name)) return send(400, { error: 'contact' });
+      if (await tooMany(req, 'write', 20, DAY)) return send(429, { error: 'slow' });
+      if (await redis('HLEN', 'letters:waiting') >= 2000) return send(503, { error: 'full' });
+    }
     const id = crypto.randomBytes(9).toString('base64url');
     const traits = Array.isArray(b.traits) ? TRAITS.filter(t => b.traits.includes(t)).slice(0, 3) : [];
-    await redis('HSET', 'letters:waiting', id, JSON.stringify({ at: Date.now(), code: b.code, name, text, traits, sign: SIGNS.includes(b.sign) ? b.sign : null }));
+    await redis('HSET', owner ? 'letters:out' : 'letters:waiting', id, JSON.stringify({ at: Date.now(), code: b.code, name, text, traits, sign: SIGNS.includes(b.sign) ? b.sign : null }));
     return send(200, { ok: true, id });
   } catch (e) {
     console.error(e);

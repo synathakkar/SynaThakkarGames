@@ -466,20 +466,20 @@
 
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const NONE_CHANCE = { head: 0, eyes: 0, mouth: 0.05, nose: 0.15, hair: 0.12, shirt: 0.1, ears: 0.55, face: 0.4, hat: 0.45, item: 0.55, scene: 0.1 };
-  function randomise() {
-    commit(s => {
-      for (const c of cats) {
-        const noneP = c.allowNone ? (NONE_CHANCE[c.id] ?? 0.3) : 0;
-        s[c.id] = {
-          option: Math.random() < noneP ? null : pick(c.options).id,
-          // mostly natural skin tones (the first six), with the odd blue or green friend
-          color: !c.palette ? null : pick(c.id === 'head' && Math.random() < 0.8 ? c.palette.slice(0, 6) : c.palette),
-        };
-      }
-      s.zodiac = pick(ZODIAC).id;
-      s.traits = [...TRAITS].sort(() => Math.random() - 0.5).slice(0, 2 + Math.floor(Math.random() * 2));
-    });
+  function shuffle(s) {
+    for (const c of cats) {
+      const noneP = c.allowNone ? (NONE_CHANCE[c.id] ?? 0.3) : 0;
+      s[c.id] = {
+        option: Math.random() < noneP ? null : pick(c.options).id,
+        // mostly natural skin tones (the first six), with the odd blue or green friend
+        color: !c.palette ? null : pick(c.id === 'head' && Math.random() < 0.8 ? c.palette.slice(0, 6) : c.palette),
+      };
+    }
+    s.zodiac = pick(ZODIAC).id;
+    s.traits = [...TRAITS].sort(() => Math.random() - 0.5).slice(0, 2 + Math.floor(Math.random() * 2));
+    return s;
   }
+  const randomise = () => commit(shuffle);
 
   // ---------------- saving ----------------
   const charName = () => $('name').value.trim();
@@ -675,7 +675,7 @@
   window.Maker = {
     get state() { return JSON.parse(JSON.stringify(state)); },
     get name() { return charName(); },
-    defaults, traits: TRAITS,
+    defaults, random: () => shuffle(defaults()), traits: TRAITS,
     startOver() { $('reset').click(); $('name').value = ''; showName(); }, save: savePicture, sharesFiles: wantsShare,
     // Draws any character onto any canvas; paper = null leaves the background see-through.
     async paint(target, st, x = 0, y = 0, size = target.width, paper = PAPER) {

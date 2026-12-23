@@ -371,10 +371,11 @@
       return;
     }
     const draw = () => {
-      screen(`<div class="panel wide"><h2>letters to check</h2><div class="row"><button class="btn" id="t-waiting">waiting (${all.waiting.length})</button><button class="btn" id="t-out">out (${all.out.length})</button></div><div id="pile"></div><button class="plain" id="shut">close</button></div>`);
+      screen(`<div class="panel wide"><h2>letters to check</h2><div class="row"><button class="btn" id="t-waiting">waiting (${all.waiting.length})</button><button class="btn" id="t-out">out (${all.out.length})</button></div><button class="btn" id="add">+ write a new letter</button><div id="pile"></div><button class="plain" id="shut">close</button></div>`);
       $('t-' + tab).classList.add('go');
       on('t-waiting', () => { tab = 'waiting'; draw(); });
       on('t-out', () => { tab = 'out'; draw(); });
+      on('add', () => add(key));
       on('shut', () => { location.hash = ''; close(); });
       if (!all[tab].length) $('pile').textContent = tab === 'waiting' ? 'nothing to check. nice.' : 'no letters are being delivered yet.';
       for (const l of all[tab].slice(0, 60)) {
@@ -408,6 +409,55 @@
       }
     };
     draw();
+  }
+
+  // The owner's own letters, written on the checking page. They go straight out.
+  const mineDraft = { text: '', name: '', look: null };
+  function add(key) {
+    const d = mineDraft;
+    screen(`<div class="panel writing"><h2>a new letter</h2>
+      <div class="lined"><p class="dear">dear stranger,</p><textarea id="text" maxlength="${MAX}" aria-label="Your letter"></textarea>
+        <div class="sign"><canvas id="signer" width="200" height="200" aria-hidden="true"></canvas><button class="plain" id="shuffle">new character</button><span id="count"></span></div></div>
+      <label for="from">signed by</label><input class="line" id="from" type="text" maxlength="20" autocomplete="off" placeholder="${SOMEONE}">
+      <h3>up to 3 traits, to match it with people</h3><div class="chips" id="picks"></div>
+      <p class="fine" id="wrong" role="alert"></p><p class="fine" id="ok" role="status"></p>
+      <button class="btn go" id="sendit">send it out</button>
+      <button class="plain" id="tolist">back to the letters</button></div>`);
+    const t = $('text'), n = $('from');
+    const count = () => { d.text = t.value; $('count').textContent = `${t.value.length}/${MAX}`; $('wrong').textContent = ''; if (t.value) $('ok').textContent = ''; };
+    const look = st => {
+      d.look = st;
+      Maker.paint($('signer'), st);
+      $('picks').replaceChildren(...Maker.traits.map(name => {
+        const b = document.createElement('button'), has = st.traits.includes(name);
+        b.className = 'chip';
+        b.textContent = name;
+        b.setAttribute('aria-pressed', has);
+        b.onclick = () => look({ ...st, traits: has ? st.traits.filter(x => x !== name) : [...st.traits, name].slice(-3) });
+        return b;
+      }));
+    };
+    t.value = d.text;
+    n.value = d.name;
+    t.oninput = count;
+    n.oninput = () => { d.name = n.value; };
+    count();
+    look(d.look || Maker.random());
+    on('shuffle', () => look({ ...Maker.random(), traits: d.look.traits }));
+    on('tolist', () => list(key, 'out'));
+    on('sendit', async e => {
+      const b = e.currentTarget;
+      if (t.value.trim().length < MIN) { $('wrong').textContent = WRONG.short; t.focus(); return; }
+      b.disabled = true;
+      try {
+        await post({ code: pack(d.look), name: n.value.trim(), text: t.value.trim(), traits: d.look.traits, sign: d.look.zodiac }, key);
+        t.value = '';
+        count();
+        look(Maker.random());
+        $('ok').textContent = "it's out! write another one?";
+      } catch (err) { $('wrong').textContent = WRONG[err.message] || WRONG.closed; }
+      b.disabled = false;
+    });
   }
 
   $('letter').onclick = openLetter;
