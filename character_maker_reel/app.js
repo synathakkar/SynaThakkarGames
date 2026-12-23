@@ -4,9 +4,9 @@
 // character's expression change. Every frame is a pure function of time, so
 // the preview and the exported video are identical.
 //
-// The character is built from the character maker's own sprites
-// (../character-maker/parts.js), so when those sprites are replaced with your
-// drawings, the reels change with them.
+// The character is built from a coloured-pencil copy of the character maker's
+// sprites (art/, drawn by the same generator in a pencil style), plus a few
+// reel-only parts (art/faces.js): extra eyes, mouths and a blouse.
 
 (() => {
   'use strict';
@@ -15,7 +15,7 @@
   const INK = '#1d1d1f', CREAM = '#fffaf0';
   const PARTS = window.CHARACTER_PARTS;
   const FACES = window.REEL_FACES || {};
-  const CM = '../character-maker/';
+  const CM = 'art/';                                  // coloured-pencil sprites (reel only)
   const SPR = PARTS.size;                             // sprite canvas size (1000)
   const catById = Object.fromEntries(PARTS.categories.map((c) => [c.id, c]));
   const zIndex = Object.fromEntries(PARTS.zOrder.map((z, i) => [z, i]));
@@ -123,8 +123,10 @@
   const HAIR_FUN = ['#f29ac0', '#8fb8e8', '#c7a6e8'];
   const ACCENT = ['#ffffff', '#f2d06b', '#e8566b', '#2f6fc0', '#1d1d1f', '#9ed39a', '#f29ac0'];
   const HATS = ['beanie', 'cap', 'beret', 'bucket', 'headband', 'flower', 'bow'];
-  const NOSES = ['dot', 'button', 'line', 'hook', 'dots'];
+  const NOSES = ['button', 'line', 'hook'];
   const optIds = (id) => catById[id].options.map((o) => o.id);
+  // the tank top showed broad bare shoulders: the reel uses its own blouse instead
+  const SHIRTS = () => optIds('shirt').filter((id) => id !== 'tank').concat(FACES.shirt && FACES.shirt.blouse ? ['blouse'] : []);
 
   function randomLook(r = Math.random) {
     const hairOpts = optIds('hair');
@@ -133,7 +135,7 @@
       ears: { option: chance(0.9, r) ? 'round' : null },
       nose: { option: pick(NOSES, r) },
       hair: { option: chance(0.94, r) ? pick(hairOpts, r) : null, color: chance(0.15, r) ? pick(HAIR_FUN, r) : pick(HAIR, r) },
-      shirt: { option: pick(optIds('shirt'), r), shade: r() },
+      shirt: { option: pick(SHIRTS(), r), shade: r() },
       face: { option: chance(0.3, r) ? pick(['freckles', 'glasses', 'mole', 'freckles'], r) : null, color: '#e8566b' },
       hat: { option: chance(0.28, r) ? pick(HATS, r) : null, color: pick(ACCENT, r) },
       accent: pick(ACCENT, r),
@@ -164,7 +166,7 @@
       const s = sel[c.id];
       if (!s || !s.option) continue;
       const extra = FACES[c.id] && FACES[c.id][s.option];
-      if (extra) { push(extra, '#ffffff', 1, 0, ''); continue; }
+      if (extra) { push(extra, s.color || '#ffffff', 1, 0, CM); continue; }
       const opt = c.options.find((o) => o.id === s.option);
       if (!opt) continue;
       if (opt.top && hatOpt && hatOpt.coversTop) continue;
@@ -198,7 +200,27 @@
     x.drawImage(img, 0, 0, SPR, SPR);
     return c;
   }
+  // Coloured-pencil look: outlines of skin, hair and clothes become a deep shade of
+  // that part's own colour (face features keep the brown pencil).
+  const INKED = new Set(['body', 'neck', 'shirt', 'ears', 'head', 'hairBack', 'hairFront', 'hat']);
+  function inkTint(img, col) {
+    const c = document.createElement('canvas');
+    c.width = c.height = SPR;
+    const x = c.getContext('2d');
+    x.drawImage(img, 0, 0);
+    x.globalCompositeOperation = 'source-atop';
+    x.globalAlpha = 0.85;
+    x.fillStyle = col;
+    x.fillRect(0, 0, SPR, SPR);
+    return c;
+  }
   async function composeCharacter(layers) {
+    layers.forEach((l) => {
+      if (INKED.has(l.z) && l.color && l.color !== '#ffffff') {
+        const [h, s, lt] = hexToHsl(l.color);
+        l.ink = hslToHex(h, Math.min(1, s * 1.1), Math.max(0.1, lt * 0.42));
+      }
+    });
     const c = document.createElement('canvas');
     c.width = c.height = SPR;
     const g = c.getContext('2d');
@@ -206,15 +228,15 @@
     layers.forEach((l, i) => {
       const [fi, li] = imgs[i];
       if (fi) g.drawImage(tint(fi, l.color), 0, l.dy);
-      if (li) { g.globalAlpha = l.opacity; g.drawImage(li, 0, l.dy); g.globalAlpha = 1; }
+      if (li) { g.globalAlpha = l.opacity; g.drawImage(l.ink ? inkTint(li, l.ink) : li, 0, l.dy); g.globalAlpha = 1; }
     });
     return c;
   }
 
   // Four pictures per reel: neutral, neutral blinking, mood, mood blinking.
   const pics = { neutral: null, neutralBlink: null, mood: null, moodBlink: null, token: 0 };
-  const NEUTRAL = { eyes: 'dots', mouth: 'flat' };
-  const BLINKS = { dots: 'sleepy', big: 'sleepy', side: 'meh' };
+  const NEUTRAL = { eyes: 'shine', mouth: 'flat' };
+  const BLINKS = { shine: 'sleepy', dots: 'sleepy', big: 'sleepy', side: 'meh' };
   async function rebuildCharacter() {
     const token = ++pics.token;
     const moodFace = MOODS[state.mood].face;
