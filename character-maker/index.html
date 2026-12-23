@@ -9,107 +9,73 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Make a little character of yourself</title>
-  <meta name="claude:search" content="A hand-drawn doodle character maker styled like a little retro app window. Pick a head, ears, eyes, nose, mouth, hair, shirt, face extras, hat, item and background scene, recolour each part from swatches, hit Random for surprises, name your character, pick a zodiac sign and up to three funny trait tags, then save it as a character card. Bold wobbly ink lines, flat pastel and bold colours on cream paper, like an avatar or dress-up creator.">
-  <meta name="description" content="Build your own little doodle character, then save it as a profile picture.">
+  <meta name="claude:search" content="A hand-drawn doodle character maker laid out like a sketchbook: a taped-in portrait, colourful tabs and sticker parts. Pick a head, ears, eyes, nose, mouth, hair, clothes, accessories, hat, item and background, recolour them, hit Random, name your character and save a card. Then open a 3D envelope with a kind letter from a stranger with a similar character, and write one for the next person.">
+  <meta name="description" content="Make a mini you, open a letter from a stranger, and write one for the next person.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Make a little character of yourself">
-  <meta property="og:description" content="Build your own little doodle character, then save it as a profile picture.">
+  <meta property="og:description" content="Make a mini you, open a letter from a stranger, and write one for the next person.">
   <meta property="og:url" content="https://synathakkar.space/character-maker/">
-  <meta property="og:image" content="https://synathakkar.space/character-maker/og-image.png">
+  <meta property="og:image" content="https://synathakkar.space/character-maker/og-image.png?v=post1">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/sprites/head/round-line.png">
   <link rel="preload" href="fonts/gaegu-bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=ink5">
+  <link rel="stylesheet" href="style.css?v=post1">
 </head>
 <body>
-  <h1 class="title">make a little character of yourself</h1>
-
-  <main class="window" id="maker">
-    <header class="titlebar" aria-hidden="true">
-      <span class="nav">
-        <svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4"/></svg>
-      </span>
-      <span class="url"><span>www.synathakkar.space/character-maker</span>
-        <svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
-      </span>
-      <span class="winbtns">
-        <svg viewBox="0 0 24 24"><path d="M5 18h14"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M5 9h10v10H5zM9 5h10v10"/></svg>
-        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
-      </span>
-    </header>
-
-    <div class="win-body">
-      <section class="portrait-col">
-        <label class="lbl" for="name">name:</label>
-        <input id="name" class="name" type="text" maxlength="20" placeholder="type a name" autocomplete="off" spellcheck="false">
-
-        <div class="stage-wrap">
-          <div class="stage">
-            <button class="arrow arrow-left" id="prev" aria-label="Previous option">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 6 12l10 8z"/></svg>
-            </button>
-            <div class="frame">
-              <canvas id="canvas" width="1000" height="1000" aria-label="Your character"></canvas>
-              <div class="loading" id="loading">drawing...</div>
-            </div>
-            <button class="arrow arrow-right" id="next" aria-label="Next option">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 10 8-10 8z"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="actions">
-          <button class="icon-btn" id="undo" aria-label="Undo" title="Undo">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 11l5 4M4.5 11H15a5 5 0 0 1 0 10h-3"/></svg>
-          </button>
-          <button class="btn" id="random">random</button>
-          <button class="btn btn-primary" id="save">save</button>
-          <button class="icon-btn" id="reset" aria-label="Start over" title="Start over">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>
-          </button>
-        </div>
-      </section>
-
-      <section class="controls-col">
-        <div class="lbl">parts:</div>
-        <nav class="tabs" id="tabs" aria-label="Parts"></nav>
-
-        <div class="lbl" id="optLabel">head:</div>
-        <div class="options" id="options" role="listbox" aria-label="Options"></div>
-
-        <div class="lbl swatch-lbl">colour:</div>
-        <div class="swatches" id="swatches" role="listbox" aria-label="Colours"></div>
-
-        <div class="about">
-          <div class="lbl">zodiac:</div>
-          <div class="chips" id="zodiac" role="group" aria-label="Zodiac sign"></div>
-          <div class="lbl">traits: <span class="hint">pick up to 3</span></div>
-          <div class="chips" id="traits" role="group" aria-label="Funny traits"></div>
-        </div>
-
-      </section>
-    </div>
-  </main>
-
-  <div class="modal" id="modal" hidden>
-    <div class="card">
-      <div class="result" id="result"></div>
-      <p class="ready">your character is ready!</p>
-      <div class="card-actions">
-        <button class="btn btn-primary" id="download">download</button>
-        <button class="btn" id="back">back</button>
-      </div>
-    </div>
+<main class="app">
+  <header class="top">
+    <span class="deco" aria-hidden="true"></span>
+    <button class="round" id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 7 4 11l5 4M4.5 11H15a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button class="round" id="reset" aria-label="Start over"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
+    <h1>make a little character of yourself</h1>
+    <button class="btn" id="random">random</button>
+    <button class="btn go" id="save">done</button>
+  </header>
+  <div class="stage">
+    <div class="frame"><canvas id="canvas" width="1000" height="1000" role="img" aria-label="Your character"></canvas><div class="loading" id="loading">drawing...</div><button class="nametag" id="nametag">name me!</button></div>
+    <button class="arrow l" id="prev" aria-label="Previous option"><svg viewBox="0 0 24 24"><path d="M16 4 6 12l10 8z"/></svg></button>
+    <button class="arrow r" id="next" aria-label="Next option"><svg viewBox="0 0 24 24"><path d="m8 4 10 8-10 8z"/></svg></button>
   </div>
+  <section class="tools">
+    <nav class="tabs" id="tabs" aria-label="Parts"></nav>
+    <div class="sr" id="optLabel"></div>
+    <div class="options" id="options" role="listbox" aria-label="Options"></div>
+    <div class="sr swatch-lbl">colour</div>
+    <div class="swatches" id="swatches" role="listbox" aria-label="Colours"></div>
+  </section>
+</main>
 
-  <script src="parts.js?v=ink5"></script>
-  <script src="shapes.js?v=ink5"></script>
-  <script src="sketch.js?v=ink5"></script>
-  <script src="app.js?v=ink5"></script>
+<div class="over" id="finish" hidden>
+  <div class="panel naming" id="stepName">
+    <canvas id="meet" width="480" height="480" aria-hidden="true"></canvas>
+    <label class="tag"><b>hello</b><span>my name is</span>
+      <input id="name" type="text" maxlength="20" placeholder="write it here" aria-label="Your character's name" autocomplete="off" spellcheck="false" enterkeyhint="next"></label>
+    <button class="btn go big" id="named">skip the name</button>
+    <button class="plain" id="keep">keep drawing</button>
+  </div>
+  <div class="panel" id="stepAbout" hidden>
+    <h2 id="aboutTitle"></h2>
+    <h3>pick up to 3 traits</h3><div class="chips" id="traits"></div>
+    <h3>star sign</h3><div class="chips" id="zodiac"></div>
+    <div class="row"><button class="btn" id="unname">back</button><button class="btn go" id="card">see my card</button></div>
+  </div>
+</div>
+
+<div class="over" id="modal" hidden><div class="panel slim">
+  <div id="result"></div>
+  <button class="btn go" id="letter">open your letter</button>
+  <div class="row"><button class="btn" id="back">back</button><button class="btn" id="download">download</button></div>
+  <a class="follow" href="https://www.instagram.com/synathakkardesign/" target="_blank" rel="noopener">art style by @synathakkardesign</a>
+</div></div>
+
+<div class="over post" id="post" hidden></div>
+
+<script src="parts.js?v=post1"></script>
+<script src="shapes.js?v=post1"></script>
+<script src="sketch.js?v=post1"></script>
+<script src="app.js?v=post1"></script>
+<script src="letters.js?v=post1"></script>
 </body>
 </html>

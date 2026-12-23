@@ -342,6 +342,7 @@
     const box = $('options');
     if (builtFor !== current) {
       builtFor = current;
+      box.scrollLeft = box.scrollTop = 0;
       box.innerHTML = '';
       const ids = (c.allowNone ? [null] : []).concat(c.options.map(o => o.id));
       for (const id of ids) {
@@ -507,7 +508,7 @@
     const rows = tagRows(measure, W - 180);
     const zodiac = ZODIAC.find(z => z.id === state.zodiac);
     const extra = (zodiac ? 80 : 0) + rows.length * 84 + (zodiac || rows.length ? 30 : 0);
-    const H = 1120 + extra;
+    const H = 1160 + extra;
     const out = document.createElement('canvas');
     out.width = W; out.height = H;
     const o = out.getContext('2d');
@@ -569,6 +570,11 @@
       }
       y += 84;
     }
+    o.fillStyle = INK;
+    o.textAlign = 'center';
+    o.textBaseline = 'alphabetic';
+    o.font = `700 36px ${FONT}, "Comic Sans MS", cursive`;
+    o.fillText('art style by @synathakkardesign', W / 2, H - 66);
     return out;
   }
 
@@ -579,9 +585,9 @@
 
   async function openSave() {
     const out = await finalImage();
-    out.setAttribute('role', 'img');
-    out.setAttribute('aria-label', 'Your finished character');
-    $('result').replaceChildren(out);
+    const pic = new Image();
+    pic.alt = 'Your finished character card';
+    try { pic.src = out.toDataURL('image/png'); $('result').replaceChildren(pic); } catch (e) { $('result').replaceChildren(out); }
     currentBlob = null;
     $('download').disabled = true;
     $('download').textContent = 'Download';
@@ -598,19 +604,26 @@
     $('download').disabled = false;
   }
 
-  async function download() {
-    if (!currentBlob) return;
-    const file = new File([currentBlob], fileName(), { type: 'image/png' });
+  // Phones get their own share sheet (Photos, Instagram, WhatsApp...), computers a download.
+  // Resolves to false when the browser allows neither.
+  async function savePicture(blob, name) {
+    const file = new File([blob], name, { type: blob.type });
     if (wantsShare(file)) {
-      try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+      try { await navigator.share({ files: [file] }); return true; } catch (e) { if (e.name === 'AbortError') return true; }
     }
+    if (/Instagram|FBAN|FBAV/.test(navigator.userAgent)) return false; // their built-in browsers ignore downloads
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(currentBlob);
-    a.download = fileName();
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    return true;
+  }
+
+  async function download() {
+    if (currentBlob && !await savePicture(currentBlob, fileName())) $('download').textContent = 'Hold picture to save';
   }
 
   // ---------------- wire up ----------------
@@ -620,20 +633,64 @@
   $('next').addEventListener('click', () => step(1));
   $('random').addEventListener('click', randomise);
   $('reset').addEventListener('click', () => commit(s => Object.assign(s, defaults())));
-  $('name').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+  $('name').addEventListener('keydown', e => { if (e.key === 'Enter' && charName()) finishStep('about'); });
   $('undo').addEventListener('click', () => { if (history.length) { state = JSON.parse(history.pop()); refresh(); } });
-  $('save').addEventListener('click', openSave);
+  // Finishing: the name gets a step of its own, then traits and star sign, then the card.
+  function finishStep(step) {
+    $('finish').hidden = !step;
+    $('stepName').hidden = step !== 'name';
+    $('stepAbout').hidden = step !== 'about';
+    $('finish').scrollTop = 0;
+    if (step === 'name') {
+      $('meet').getContext('2d').drawImage(canvas, 0, 0, 480, 480);
+      if (matchMedia('(pointer: fine)').matches) $('name').focus(); // on phones the keyboard would cover the picture
+    }
+    if (step === 'about') $('aboutTitle').textContent = charName() ? `what's ${charName()} like?` : 'what are they like?';
+  }
+  function showName() {
+    $('named').textContent = charName() ? `that's me!` : 'skip the name';
+    $('named').classList.toggle('go', !!charName());
+    $('nametag').textContent = charName() || 'name me!';
+  }
+  $('name').addEventListener('input', showName);
+  $('save').addEventListener('click', () => finishStep('name'));
+  $('nametag').addEventListener('click', () => finishStep('name'));
+  $('keep').addEventListener('click', () => finishStep(null));
+  $('named').addEventListener('click', () => finishStep('about'));
+  $('unname').addEventListener('click', () => finishStep('name'));
+  $('card').addEventListener('click', () => { finishStep(null); openSave(); });
   $('download').addEventListener('click', download);
   $('back').addEventListener('click', () => { $('modal').hidden = true; });
   $('modal').addEventListener('click', e => { if (e.target === $('modal')) $('modal').hidden = true; });
   document.addEventListener('keydown', e => {
-    if (!$('modal').hidden) { if (e.key === 'Escape') $('modal').hidden = true; return; }
+    const open = [...document.querySelectorAll('.over')].find(o => !o.hidden);
+    if (open) { if (e.key === 'Escape' && open.id !== 'post') open.hidden = true; return; }
     if (e.target.closest('input, textarea')) return; // typing a name shouldn't flip parts
     if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'ArrowRight') step(1);
     else if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); $('undo').click(); }
   });
 
+  // What the other scripts on the page may use.
+  window.Maker = {
+    get state() { return JSON.parse(JSON.stringify(state)); },
+    get name() { return charName(); },
+    defaults, traits: TRAITS,
+    startOver() { $('reset').click(); $('name').value = ''; showName(); }, save: savePicture, sharesFiles: wantsShare,
+    // Draws any character onto any canvas; paper = null leaves the background see-through.
+    async paint(target, st, x = 0, y = 0, size = target.width, paper = PAPER) {
+      const layers = layersFor(st);
+      await preload(layers);
+      const off = scratch('page', SIZE), o = off.getContext('2d');
+      if (paper) { o.fillStyle = paper; o.fillRect(0, 0, SIZE, SIZE); }
+      draw(o, SIZE, layers);
+      const t = target.getContext('2d');
+      t.imageSmoothingQuality = 'high';
+      t.drawImage(off, x, y, size, size);
+    },
+  };
+
   buildTabs();
+  showName();
   refresh();
 })();

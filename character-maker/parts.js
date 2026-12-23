@@ -935,7 +935,7 @@ window.CHARACTER_PARTS = {
   },
   {
    "id": "face",
-   "label": "face",
+   "label": "accessories",
    "palette": [
     "#e04a3f",
     "#f07a66",
