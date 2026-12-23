@@ -11,7 +11,7 @@
 const MOODS = {
   furious: {
     label: 'furious', emoji: '😤', doodles: 'steam',
-    face: { eyes: 'angry', mouth: 'grit', face: 'blush' },
+    face: { eyes: 'angry', mouth: 'frown', face: 'blush' },
     bgs: ['#e8452c', '#5c1414', '#f28c28', '#ff8fc3'],
     captions: ['who ate / *my leftovers*', 'the wifi dropped / *mid send*', 'they said / *calm down*',
                'they replied / *"k"*', 'plans cancelled / *again*', 'someone took / *my parking spot*'],
@@ -59,7 +59,7 @@ const MOODS = {
   },
   shocked: {
     label: 'shocked', emoji: '😱', doodles: 'shock',
-    face: { eyes: 'big', mouth: 'gasp' },
+    face: { eyes: 'shine', mouth: 'gasp' },
     bgs: ['#6fb2ec', '#ffb52e', '#f28c28', '#0a8f4f'],
     captions: ['my screen time / *8 hours*', 'it\'s already / *december*', 'we need / *to talk*',
                'the price / *of one coffee*', 'front camera / *opened*', 'open book / *test*'],
@@ -75,7 +75,7 @@ const MOODS = {
   },
   awkward: {
     label: 'awkward', emoji: '😬', doodles: 'sweat',
-    face: { eyes: 'dots', mouth: 'grin', face: 'sweat' },
+    face: { eyes: 'shine', mouth: 'grin', face: 'sweat' },
     bgs: ['#f28c28', '#6fb2ec', '#ffb52e', '#4b5410'],
     captions: ['waved back / *at no one*', 'waiter: enjoy / *"you too"*', 'pushed the door / *it said pull*',
                'laughed at a joke / *didn\'t hear it*', 'happy birthday song / *what do i do*', 'walked the same way / *again*'],
